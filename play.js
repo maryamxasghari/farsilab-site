@@ -78,42 +78,42 @@ const PLAY_ITEMS = [
   {
     id: "yalda-memory", kind: "Game", title: "Yalda memory pairs", fa: "جفت‌های یلدا",
     blurb: "Turn over two cards and match each Yalda picture, like انار and هندوانه, with its Farsi word.",
-    art: "🍉", bg: "#FCE4EC", etsy: ""
+    art: "🍉", bg: "#FCE4EC", etsy: "https://www.etsy.com/listing/4628096364"
   },
   {
     id: "yalda-shadow", kind: "Game", title: "Yalda shadows", fa: "سایه‌های یلدا",
     blurb: "Put the pomegranate, candle, moon and other Yalda things on their shadows and hear their Farsi names.",
-    art: "🕯️", bg: "#E3F2FD", etsy: ""
+    art: "🕯️", bg: "#E3F2FD", etsy: "https://www.etsy.com/listing/4628096364"
   },
   {
     id: "yalda-word", kind: "Activity", title: "Build Yalda words", fa: "کلمه‌های یلدا را بساز",
     blurb: "Put the letters in their places, right to left, and build Yalda words like انار and شمع.",
-    art: "ا ن ا ر", bg: "#FFF1D0", etsy: ""
+    art: "ا ن ا ر", bg: "#FFF1D0", etsy: "https://www.etsy.com/listing/4628096364"
   },
   {
     id: "yalda-story", kind: "Story", title: "Fifi's Yalda Night (read-aloud story)", fa: "شب یلدای فی‌فی",
     blurb: "A 10-page read-aloud story about Yalda night with Fifi and her family. Tap to hear each page.",
-    art: "🌙", bg: "#E8EAF6", etsy: ""
+    art: "🌙", bg: "#E8EAF6", etsy: "https://www.etsy.com/listing/4628096364"
   },
   {
     id: "yalda-count", kind: "Game", title: "Count Yalda things", fa: "بشمار!",
     blurb: "Count the pomegranates, candles and stars, then tap the Farsi number from ۱ to ۱۰.",
-    art: "۵", bg: "#FFF3E0", etsy: ""
+    art: "۵", bg: "#FFF3E0", etsy: "https://www.etsy.com/listing/4628096364"
   },
   {
     id: "yalda-color", kind: "Activity", title: "Yalda coloring", fa: "رنگ‌آمیزی یلدا",
     blurb: "Pick a color and tap inside a shape to fill it. Color Fifi's Yalda night, the korsi, the candle and more, or paint by number.",
-    art: "🎨", bg: "#F3E5F5", etsy: ""
+    art: "🎨", bg: "#F3E5F5", etsy: "https://www.etsy.com/listing/4628096364"
   },
   {
     id: "yalda-search", kind: "Game", title: "Yalda word search", fa: "کلمه‌ها را پیدا کن",
     blurb: "Slide your finger across the letters, or tap the first and last letter, to find Yalda words like شب and انار.",
-    art: "ش ب", bg: "#E0F2F1", etsy: ""
+    art: "ش ب", bg: "#E0F2F1", etsy: "https://www.etsy.com/listing/4628096364"
   },
   {
     id: "yalda-sh", kind: "Game", title: "Find the sh sound", fa: "صدای «ش» را پیدا کن!",
     blurb: "Which pictures have the sound ش? Find شمع, موش, کفش and more.",
-    art: "ش", bg: "#FCE4EC", etsy: ""
+    art: "ش", bg: "#FCE4EC", etsy: "https://www.etsy.com/listing/4628096364"
   }
 ];
 
