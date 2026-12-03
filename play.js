@@ -149,7 +149,9 @@ const PLAY_PACKS = [
     ".shelf.other .play-grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}" +
     ".shelf.other .pbody p{display:none}" +
     ".shelf.other .shelf-h{font-size:22px}" +
-    ".shelf.other .tile .art{font-size:56px}";
+    ".shelf.other .tile .art{font-size:56px}" +
+    ".listen-link{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;padding:6px 14px;border:2px solid var(--teal);border-radius:999px;color:var(--teal);font-weight:700;text-decoration:none}" +
+    ".fa-note{margin:0;background:#fff;border-radius:14px;padding:10px 14px;color:#555;font-size:15px}";
   document.head.appendChild(css);
 })();
 (function () {
@@ -210,6 +212,9 @@ const PLAY_PACKS = [
     packs.forEach(x => { x.mine = x.items.some(it => codes[it.id]); });
     const anyMine = packs.some(x => x.mine);
     const order = packs.filter(x => x.mine).concat(packs.filter(x => !x.mine));
+    const fanote = document.createElement("p"); fanote.className = "fa-note";
+    fanote.innerHTML = "<b>Spoken and written Farsi:</b> stories and songs use everyday spoken Farsi. Cards and word games use written Farsi. Both are right.";
+    grid.appendChild(fanote);
     let moreDone = false;
     order.forEach(x => {
       const other = anyMine && !x.mine;
@@ -219,6 +224,7 @@ const PLAY_PACKS = [
       const n = x.items.length;
       sec.innerHTML = '<h2 class="shelf-h">' + x.p.emoji + " " + x.p.title + (x.p.fa ? '<span class="fa">' + x.p.fa + "</span>" : "") + "</h2>" +
         '<p class="shelf-sub">' + n + (n === 1 ? " game" : " games and activities") + (x.mine ? " · unlocked on this device" : "") + "</p>" +
+        (x.p.id !== "more" ? '<a class="listen-link" href="listen/' + x.p.id + '/">🎵 Watch &amp; Listen: free songs and videos</a>' : "") +
         '<div class="play-grid"></div>';
       grid.appendChild(sec);
       shelfGrid[x.p.id] = sec.querySelector(".play-grid");
@@ -421,6 +427,7 @@ const PLAY_PACKS = [
   // Already opened from the home screen: no need to show the "Add to home screen" guide.
   if (window.matchMedia("(display-mode: standalone)").matches || navigator.standalone) document.body.classList.add("standalone");
   render();
+  if (/^#shelf-[a-z]+$/.test(location.hash)) { const sh = $(location.hash.slice(1)); if (sh) setTimeout(() => sh.scrollIntoView({ block: "start" }), 50); }
   if (!window.crypto || !crypto.subtle) toast("Please open this page with https:// in an up-to-date browser to unlock.", false);
   else fromLink();
   window.addEventListener("hashchange", fromLink);
