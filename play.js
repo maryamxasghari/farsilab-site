@@ -42,12 +42,12 @@ const PLAY_ITEMS = [
   },
   {
     id: "numbers-game", kind: "Game", title: "Number game", fa: "بازی عددها",
-    blurb: "Count the apples or read the Farsi number word, then tap the right Persian number from ۱ to ۱۰.",
+    blurb: "Count the apples or read the Farsi number word, then tap the right Farsi number from ۱ to ۱۰.",
     art: "۴ ۵ ۶", bg: "#E3F2FD", etsy: "", soon: true
   },
   {
     id: "trace-numbers", kind: "Activity", title: "Trace the numbers", fa: "تمرین نوشتن عددها",
-    blurb: "Trace Persian numbers from ۱ to ۲۰ with your finger and see each number word.",
+    blurb: "Trace Farsi numbers from ۱ to ۲۰ with your finger and see each number word.",
     art: "۱۷", bg: "#FFF3E0", etsy: "", soon: true
   },
   {
