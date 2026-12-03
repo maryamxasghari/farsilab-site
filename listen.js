@@ -1,7 +1,7 @@
 // FarsiLab "Watch & Listen" pages: free songs and videos for each pack, at farsilabshop.com/listen/<pack>/
 // The QR code in each pack's PDF opens that page, so links can change here without reprinting any PDF.
 // To add a video: paste its YouTube id (the part after youtu.be/). Empty = "Coming soon".
-// song: the pack's song video. words: repeat-after-me words video. story: read-aloud story video.
+// song (and song2): the pack's song videos. words: repeat-after-me words video. story: read-aloud story video.
 const LISTEN_MUSIC = {
   spotify: "https://open.spotify.com/artist/0EZk156UrCbAj2r585QUzs",
   apple: "https://music.apple.com/us/artist/fifi-farsilab/6834677055",
@@ -9,7 +9,7 @@ const LISTEN_MUSIC = {
   youtube: "https://www.youtube.com/@farsilabshop"
 };
 const LISTEN_PACKS = {
-  yalda:      { title: "Yalda", fa: "یلدا", emoji: "🌙", song: "", words: "", story: "", etsy: "https://www.etsy.com/listing/4628096364", play: true },
+  yalda:      { title: "Yalda", fa: "یلدا", emoji: "🌙", song: "I-w2mIvtE38", songTitle: "Yalda Mobarak", song2: "tgDJyIFE8gY", song2Title: "Yalda Party", words: "LVVIkc2-xMU", story: "B6ggYTb94uE", etsy: "https://www.etsy.com/listing/4628096364", play: true },
   numbers:    { title: "Numbers", fa: "عددها", emoji: "🔢", song: "dV1qe6AHpTk", songTitle: "Fifi Counts to Ten", words: "", story: "", etsy: "", play: true },
   colors:     { title: "Colors", fa: "رنگ‌ها", emoji: "🎨", song: "4ukRZ1Gfvm0", words: "", story: "", etsy: "", play: true },
   fruits:     { title: "Fruits & Vegetables", fa: "میوه‌ها و سبزیجات", emoji: "🍎", song: "ESKrb3_M_nM", words: "", story: "", etsy: "" },
@@ -41,6 +41,7 @@ const LISTEN_PACKS = {
       "Tip: on YouTube, turn autoplay off so the next video does not start by itself.</div>" +
     '<div class="ltip fa-note"><b>Spoken and written Farsi:</b> books and songs use everyday spoken Farsi (like «زمستون»). Cards use written Farsi (like «زمستان»). Both are right.</div>' +
     vid(p.song, p.songTitle ? "Song: " + esc(p.songTitle) : "Song", "آهنگ") +
+    (p.song2 ? vid(p.song2, "Song: " + esc(p.song2Title || ""), "آهنگ") : "") +
     '<section class="lcard"><h2>Listen to Fifi’s songs<span class="fa">آهنگ‌های فی‌فی</span></h2><div class="lrow">' +
       '<a class="lbtn" href="' + LISTEN_MUSIC.spotify + '" target="_blank" rel="noopener">Spotify</a>' +
       '<a class="lbtn" href="' + LISTEN_MUSIC.apple + '" target="_blank" rel="noopener">Apple Music</a>' +
