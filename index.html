@@ -17,8 +17,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Vazirmatn:wght@500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=20261203a">
+<link rel="stylesheet" href="nav.css?v=20261203a">
 </head>
-<body>
+<body class="has-nav">
+<header class="dn"><div class="dn-in"><a class="dn-logo" href="index.html"><img src="assets/fifi_logo_full.webp" alt="FarsiLab home" width="600" height="600"></a><nav class="dn-tabs" aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="#shop">Shop</a><a href="play.html">Play</a><a href="songs.html">Videos</a><a href="our-story.html">Our story</a><a href="#contact">Contact</a></nav><a class="dn-cta" href="#news">🎁 Free pack</a></div></header>
+<nav class="dn-bar" aria-label="Sections"><a href="index.html" aria-current="page"><img src="assets/fifi_hello.webp" alt=""><span>Home</span></a><a href="#shop"><img src="assets/icons/fifi_shop.webp" alt=""><span>Shop</span></a><a href="play.html"><img src="assets/icons/fifi_games.webp" alt=""><span>Play</span></a><a href="songs.html"><img src="assets/icons/fifi_youtube.webp" alt=""><span>Videos</span></a><a href="our-story.html"><img src="assets/icons/fifi_heart.webp" alt=""><span>Our story</span></a></nav>
+
 <div class="wrap wide">
 
   <header class="hero3">
@@ -71,7 +75,15 @@
     <div><img src="assets/icons/fifi_games.webp" alt="" loading="lazy"><p><b>Play online</b><span>Free games with Fifi</span></p></div>
     <div><img src="assets/icons/fifi_heart.webp" alt="" loading="lazy"><p><b>Made with love</b><span>For bilingual families</span></p></div>
   </section>
-  <p class="story-link">Made with a mother’s love. Inspired by little smiles. Created for Farsi-speaking families everywhere. <a href="our-story.html">Read our story →</a></p>
+  <section class="about-teaser" aria-labelledby="about-h">
+    <img src="assets/icons/fifi_heart.webp" alt="" width="207" height="340" loading="lazy">
+    <div>
+      <h2 id="about-h">Hi, we’re FarsiLab<span class="fa">داستان ما</span></h2>
+      <p>FarsiLab began with a mother’s wish: for our children to love Farsi. Today Fifi helps bilingual families everywhere sing, play and learn.</p>
+      <p class="brand">Made with a mother’s love. Inspired by little smiles. Created for Farsi-speaking families everywhere.</p>
+      <a class="about-btn" href="our-story.html">Read our story →</a>
+    </div>
+  </section>
 
   <section id="links">
     <h2>Find Fifi everywhere<span class="fa">فی‌فی را دنبال کنید</span></h2>
@@ -116,6 +128,15 @@
     </div>
   </section>
 
+  <section id="contact" class="contact" aria-labelledby="contact-h">
+    <h2 id="contact-h">Say hello!<span class="fa">با ما در تماس باشید</span></h2>
+    <div class="contact-row">
+      <a href="mailto:farsilab.shop@gmail.com"><span aria-hidden="true">💌</span> Email us</a>
+      <a href="https://www.etsy.com/shop/FarsiLab" target="_blank" rel="noopener"><span aria-hidden="true">🛍️</span> Message us on Etsy</a>
+      <a href="https://www.instagram.com/farsilabshop/" target="_blank" rel="noopener"><span aria-hidden="true">📸</span> Instagram</a>
+    </div>
+    <p class="mail">farsilab.shop@gmail.com</p>
+  </section>
 </div>
 
 <footer>
