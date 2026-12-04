@@ -78,42 +78,42 @@ const PLAY_ITEMS = [
   {
     id: "yalda-memory", kind: "Game", title: "Yalda memory pairs", fa: "جفت‌های یلدا",
     blurb: "Turn over two cards and match each Yalda picture, like انار and هندوانه, with its Farsi word.",
-    art: "🍉", bg: "#FCE4EC", etsy: "", soon: true
+    art: "🍉", bg: "#FCE4EC", etsy: "https://www.etsy.com/listing/4628096364"
   },
   {
     id: "yalda-shadow", kind: "Game", title: "Yalda shadows", fa: "سایه‌های یلدا",
     blurb: "Put the pomegranate, candle, moon and other Yalda things on their shadows and hear their Farsi names.",
-    art: "🕯️", bg: "#E3F2FD", etsy: "", soon: true
+    art: "🕯️", bg: "#E3F2FD", etsy: "https://www.etsy.com/listing/4628096364"
   },
   {
     id: "yalda-word", kind: "Activity", title: "Build Yalda words", fa: "کلمه‌های یلدا را بساز",
     blurb: "Put the letters in their places, right to left, and build Yalda words like انار and شمع.",
-    art: "ا ن ا ر", bg: "#FFF1D0", etsy: "", soon: true
+    art: "ا ن ا ر", bg: "#FFF1D0", etsy: "https://www.etsy.com/listing/4628096364"
   },
   {
     id: "yalda-story", kind: "Story", title: "Fifi's Yalda Night (read-aloud story)", fa: "شب یلدای فی‌فی",
     blurb: "A 10-page read-aloud story about Yalda night with Fifi and her family. Tap to hear each page.",
-    art: "🌙", bg: "#E8EAF6", etsy: "", soon: true
+    art: "🌙", bg: "#E8EAF6", etsy: "https://www.etsy.com/listing/4628096364"
   },
   {
     id: "yalda-count", kind: "Game", title: "Count Yalda things", fa: "بشمار!",
     blurb: "Count the pomegranates, candles and stars, then tap the Farsi number from ۱ to ۱۰.",
-    art: "۵", bg: "#FFF3E0", etsy: "", soon: true
+    art: "۵", bg: "#FFF3E0", etsy: "https://www.etsy.com/listing/4628096364"
   },
   {
     id: "yalda-color", kind: "Activity", title: "Yalda coloring", fa: "رنگ‌آمیزی یلدا",
-    blurb: "Pick a color and tap inside a shape to fill it. Color Fifi's Yalda night, the korsi, the candle and more, then save your picture.",
-    art: "🎨", bg: "#F3E5F5", etsy: "", soon: true
+    blurb: "Pick a color and tap inside a shape to fill it. Color Fifi's Yalda night, the korsi, the candle and more, or paint by number.",
+    art: "🎨", bg: "#F3E5F5", etsy: "https://www.etsy.com/listing/4628096364"
   },
   {
     id: "yalda-search", kind: "Game", title: "Yalda word search", fa: "کلمه‌ها را پیدا کن",
     blurb: "Slide your finger across the letters, or tap the first and last letter, to find Yalda words like شب and انار.",
-    art: "ش ب", bg: "#E0F2F1", etsy: "", soon: true
+    art: "ش ب", bg: "#E0F2F1", etsy: "https://www.etsy.com/listing/4628096364"
   },
   {
     id: "yalda-sh", kind: "Game", title: "Find the sh sound", fa: "صدای «ش» را پیدا کن!",
     blurb: "Which pictures have the sound ش? Find شمع, موش, کفش and more.",
-    art: "ش", bg: "#FCE4EC", etsy: "", soon: true
+    art: "ش", bg: "#FCE4EC", etsy: "https://www.etsy.com/listing/4628096364"
   }
 ];
 
@@ -122,9 +122,38 @@ const PLAY_ITEMS = [
 // Link format is the same as for one game: play.html#<bundle id>=<CODE>
 const PLAY_BUNDLES = [
   { id: "numbers-pack", title: "Numbers pack games" },
-  { id: "yalda-pack", title: "Yalda pack games" }
+  { id: "yalda-pack", title: "Yalda pack games" },   // Lulu books gift QR: never change
+  { id: "yalda-games", title: "Yalda games" }          // Etsy buyers (Complete Bundle)
 ];
 
+// Shelves: the Play page shows one shelf per pack. The read-aloud story is the first card on its shelf.
+// Packs this device has unlocked come first; the others show below under "More packs", smaller.
+const PLAY_PACKS = [
+  { id: "yalda", title: "Yalda", fa: "یلدا", emoji: "🌙",
+    items: ["yalda-story", "yalda-memory", "yalda-shadow", "yalda-word", "yalda-count", "yalda-color", "yalda-search", "yalda-sh"] },
+  { id: "numbers", title: "Numbers", fa: "عددها", emoji: "🔢",
+    items: ["numbers-story", "number-cards", "numbers-game", "count-feed", "trace-numbers", "find-numbers", "color-numbers", "count-to-100"] },
+  { id: "colors", title: "Colors", fa: "رنگ‌ها", emoji: "🎨", items: ["colors-game", "sort-baskets"] },
+  { id: "alphabet", title: "Alphabet", fa: "الفبا", emoji: "🔤", items: ["trace-letters", "build-word"] },
+  { id: "animals", title: "Animals", fa: "حیوان‌ها", emoji: "🦒", items: ["shadow-match", "memory-pairs"] }
+];
+(function () {
+  const css = document.createElement("style");
+  css.textContent =
+    ".shelves{display:flex;flex-direction:column;gap:30px;margin-top:22px}" +
+    ".shelf .play-grid{margin-top:12px}" +
+    ".shelf-h{margin:0;font-size:clamp(24px,4vw,32px);line-height:1.2;color:var(--teal);font-weight:800;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}" +
+    ".shelf-h .fa{font-family:Vazirmatn,sans-serif;font-weight:700;font-size:.8em;direction:rtl}" +
+    ".shelf-sub{margin:4px 0 0;color:#6b6660}" +
+    ".more-packs{margin:12px 0 -14px;font-size:22px;font-weight:800;border-top:2px dashed #e3d9c8;padding-top:22px}" +
+    ".shelf.other .play-grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}" +
+    ".shelf.other .pbody p{display:none}" +
+    ".shelf.other .shelf-h{font-size:22px}" +
+    ".shelf.other .tile .art{font-size:56px}" +
+    ".listen-link{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;padding:6px 14px;border:2px solid var(--teal);border-radius:999px;color:var(--teal);font-weight:700;text-decoration:none}" +
+    ".fa-note{margin:0;background:#fff;border-radius:14px;padding:10px 14px;color:#555;font-size:15px}";
+  document.head.appendChild(css);
+})();
 (function () {
   const STORE = "farsilab_play_codes", ROUNDS = 150000;
   const $ = id => document.getElementById(id);
@@ -175,8 +204,33 @@ const PLAY_BUNDLES = [
   }
 
   function render() {
-    const grid = $("grid"); grid.innerHTML = "";
-    PLAY_ITEMS.forEach(it => {
+    const grid = $("grid"); grid.innerHTML = ""; grid.className = "shelves";
+    const shelfGrid = {};
+    const packs = PLAY_PACKS.map(p => ({ p, items: p.items.map(item).filter(Boolean) })).filter(x => x.items.length);
+    const loose = PLAY_ITEMS.filter(it => !PLAY_PACKS.some(p => p.items.includes(it.id)));
+    if (loose.length) packs.push({ p: { id: "more", title: "More games", fa: "", emoji: "✨" }, items: loose });
+    packs.forEach(x => { x.mine = x.items.some(it => codes[it.id]); });
+    const anyMine = packs.some(x => x.mine);
+    const order = packs.filter(x => x.mine).concat(packs.filter(x => !x.mine));
+    const fanote = document.createElement("p"); fanote.className = "fa-note";
+    fanote.innerHTML = "<b>Spoken and written Farsi:</b> stories and songs use everyday spoken Farsi. Cards and word games use written Farsi. Both are right.";
+    grid.appendChild(fanote);
+    let moreDone = false;
+    order.forEach(x => {
+      const other = anyMine && !x.mine;
+      if (other && !moreDone) { moreDone = true; const h = document.createElement("h2"); h.className = "more-packs"; h.textContent = "More packs"; grid.appendChild(h); }
+      const sec = document.createElement("section");
+      sec.className = "shelf" + (other ? " other" : ""); sec.id = "shelf-" + x.p.id;
+      const n = x.items.length;
+      sec.innerHTML = '<h2 class="shelf-h">' + x.p.emoji + " " + x.p.title + (x.p.fa ? '<span class="fa">' + x.p.fa + "</span>" : "") + "</h2>" +
+        '<p class="shelf-sub">' + n + (n === 1 ? " game" : " games and activities") + (x.mine ? " · unlocked on this device" : "") + "</p>" +
+        (x.p.id !== "more" ? '<a class="listen-link" href="listen/' + x.p.id + '/">🎵 Watch &amp; Listen: free songs and videos</a>' : "") +
+        '<div class="play-grid"></div>';
+      grid.appendChild(sec);
+      shelfGrid[x.p.id] = sec.querySelector(".play-grid");
+      x.items.forEach(it => { shelfGrid["item:" + it.id] = shelfGrid[x.p.id]; });
+    });
+    order.flatMap(x => x.items).forEach(it => {
       const open = !!codes[it.id];
       const card = document.createElement("div");
       card.className = "pcard" + (open ? " open" : ""); card.id = "card-" + it.id;
@@ -195,7 +249,7 @@ const PLAY_BUNDLES = [
               '<form class="codebox" hidden><input type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX" aria-label="Unlock code for ' + it.title + '">' +
               '<button class="pbtn go" type="submit">Unlock</button><div class="err" role="alert"></div></form></div>') +
         "</div>";
-      grid.appendChild(card);
+      (shelfGrid["item:" + it.id] || grid).appendChild(card);
 
       const playBtn = card.querySelector("[data-play]");
       if (playBtn) playBtn.onclick = () => play(it, playBtn);
@@ -373,6 +427,7 @@ const PLAY_BUNDLES = [
   // Already opened from the home screen: no need to show the "Add to home screen" guide.
   if (window.matchMedia("(display-mode: standalone)").matches || navigator.standalone) document.body.classList.add("standalone");
   render();
+  if (/^#shelf-[a-z]+$/.test(location.hash)) { const sh = $(location.hash.slice(1)); if (sh) setTimeout(() => sh.scrollIntoView({ block: "start" }), 50); }
   if (!window.crypto || !crypto.subtle) toast("Please open this page with https:// in an up-to-date browser to unlock.", false);
   else fromLink();
   window.addEventListener("hashchange", fromLink);
