@@ -17,43 +17,150 @@
 <link rel="stylesheet" href="styles.css?v=20261203a">
 <link rel="stylesheet" href="nav.css?v=20261204a">
 <style>
-.song{background:#fff;border:3px solid #047776;border-radius:22px;padding:16px;margin:18px 0;text-align:center}
-.song img.cover{width:100%;max-width:360px;border-radius:16px;display:block;margin:0 auto 10px}
-.song h3{margin:6px 0 0;color:#047776;font-size:26px}
-.song h3 .fa{display:block;font-family:Vazirmatn,sans-serif;direction:rtl;font-size:28px}
-.song p{margin:6px 0 12px;color:#555}
-.vid{position:relative;padding-top:56.25%;border-radius:14px;overflow:hidden;margin:10px 0 14px;background:#000}
-.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.song .btn{margin:8px 0}
-.back{display:inline-block;margin:18px 0 6px;color:#047776;font-weight:700;text-decoration:none}
+.songs-hero { text-align: center; padding: 22px 0 4px; }
+.songs-hero h1 { margin: 0; color: var(--teal); font-size: clamp(32px, 5vw, 48px); line-height: 1.1; }
+.songs-hero h1 .fa { display: block; color: var(--pink); font-size: .7em; margin-top: 6px; }
+.songs-hero p { color: var(--gray); margin: 8px auto 0; max-width: 560px; }
+.pls { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 22px 0 6px; }
+.pl { display: flex; align-items: center; gap: 14px; background: #fff; border-radius: 22px; padding: 12px 16px; box-shadow: var(--shadow); text-decoration: none; color: var(--ink); border: 3px solid #1DB954; min-height: 44px; }
+.pl img { width: 64px; height: 64px; border-radius: 14px; flex: none; object-fit: cover; }
+.pl b { display: block; color: var(--teal); font-size: 18px; line-height: 1.2; }
+.pl span { color: #148a3e; font-weight: 800; font-size: 14px; }
+.also { text-align: center; margin: 8px 0 0; font-weight: 700; color: var(--gray); font-size: 15px; }
+.also a { display: inline-block; padding: 10px 6px; font-weight: 800; }
+.sgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 22px; }
+.sc { background: #fff; border-radius: 24px; overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; }
+.sc-img { position: relative; }
+.sc-img img { width: 100%; height: auto; display: block; aspect-ratio: 1; }
+.snew { position: absolute; top: 10px; left: 10px; background: #D42A60; color: #fff; font-weight: 800; font-size: 14px; border-radius: 999px; padding: 2px 12px; box-shadow: 0 4px 10px rgba(0,0,0,.18); }
+.sc-body { padding: 12px 16px 16px; display: flex; flex-direction: column; flex: 1; gap: 6px; }
+.sc h3 { margin: 0; color: var(--teal); font-size: 20px; line-height: 1.25; }
+.sc h3 .fa { display: block; color: var(--pink); font-size: 21px; font-weight: 900; text-align: left; }
+.sc p { margin: 0; color: var(--gray); font-size: 15px; line-height: 1.4; }
+.sc-btns { display: grid; gap: 8px; margin-top: auto; padding-top: 8px; }
+.sb { display: flex; align-items: center; justify-content: center; min-height: 46px; border-radius: 999px; text-decoration: none; font-weight: 800; font-size: 15px; color: #fff; padding: 0 12px; text-align: center; }
+.sb-yt { background: #E53935; } .sb-listen { background: #148a3e; } .sb-ghost { background: #fff; color: var(--teal-d); border: 2px solid var(--teal); }
+.sc-pack { font-weight: 800; color: var(--teal); text-decoration: none; padding: 8px 0 0; display: inline-block; font-size: 15px; }
+.sb:focus-visible, .pl:focus-visible, .sc-pack:focus-visible { outline: 4px solid var(--sun); outline-offset: 3px; }
+@media (max-width: 1000px) { .sgrid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) {
+  .pls { grid-template-columns: 1fr; }
+  .sgrid { grid-template-columns: 1fr; gap: 14px; }
+  .sc { flex-direction: row; }
+  .sc { align-items: flex-start; }
+  .sc-img { width: 132px; flex: none; padding: 10px 0 10px 10px; }
+  .sc-img img { border-radius: 14px; }
+  .sc-body { padding: 10px 12px 12px; }
+  .sc h3 { font-size: 17px; } .sc h3 .fa { font-size: 18px; }
+  .sc p { font-size: 13.5px; }
+  .sb { min-height: 44px; font-size: 13.5px; }
+  .snew { font-size: 12px; top: 6px; left: 6px; padding: 1px 9px; }
+}
 </style>
 </head>
 <body class="has-nav">
-<header class="dn"><div class="dn-in"><a class="dn-logo" href="index.html"><img src="assets/fifi_logo_full.webp" alt="FarsiLab home" width="600" height="600"></a><nav class="dn-tabs" aria-label="Main"><a href="index.html">Home</a><a href="index.html#shop">Shop</a><a href="play.html">Play</a><a href="songs.html" aria-current="page">Videos</a><a href="our-story.html">Our story</a><a href="index.html#contact">Contact</a></nav><a class="dn-cta" href="index.html#news">🎁 Free pack</a></div></header>
+<header class="dn"><div class="dn-in"><a class="dn-logo" href="index.html"><img src="assets/fifi_logo_full.webp" alt="FarsiLab home" width="600" height="600"></a><nav class="dn-tabs" aria-label="Main"><a href="index.html">Home</a><a href="index.html#shop">Shop</a><a href="play.html">Play</a><a href="songs.html" aria-current="page">Videos</a><a href="our-story.html">Our story</a><a href="contact.html">Contact</a></nav><a class="dn-cta" href="index.html#news">🎁 Free pack</a></div></header>
 <nav class="dn-bar" aria-label="Sections"><a href="index.html"><img src="assets/fifi_hello.webp" alt=""><span>Home</span></a><a href="index.html#shop"><img src="assets/icons/fifi_shop.webp" alt=""><span>Shop</span></a><a href="play.html"><img src="assets/icons/fifi_games.webp" alt=""><span>Play</span></a><a href="songs.html" aria-current="page"><img src="assets/icons/fifi_youtube.webp" alt=""><span>Videos</span></a><a href="our-story.html"><img src="assets/icons/fifi_heart.webp" alt=""><span>Our story</span></a></nav>
 
-<div class="wrap">
-  <header class="hero">
-    <a href="index.html"><img class="logo" src="assets/fifi_logo_full.webp" alt="FarsiLab"></a>
+<div class="wrap wide">
+  <header class="songs-hero">
     <h1>Fifi's songs<span class="fa">آهنگ‌های فی‌فی</span></h1>
-    <p>Sing along in Farsi! Lyrics in Farsi, Finglish and English on screen.</p>
+    <p>Sing along in Farsi! Every video has the words in Farsi, Finglish and English on screen.</p>
   </header>
 
-  <section class="song" id="fifi-counts">
-    <img class="cover" src="assets/song_fifi_counts.webp" alt="Fifi Counts to Ten song cover">
-    <h3><span class="fa">فی‌فی می‌شمره</span>Fifi Counts to Ten</h3>
-    <p>Count from 1 to 10 in Farsi with Fifi.</p>
-    <div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/dV1qe6AHpTk" title="Fifi Counts to Ten" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
-    <a class="btn b-yt" href="https://youtu.be/dV1qe6AHpTk" target="_blank" rel="noopener"><span class="ico">▶️</span><span>Watch on YouTube<span class="sub">With Farsi and English subtitles</span></span></a>
-    <a class="btn" href="https://open.spotify.com/track/5yW1M160UD5n3ivgkHi6So" target="_blank" rel="noopener" style="background:#1DB954;color:#fff"><span class="ico">🎵</span><span>Listen on Spotify<span class="sub">Fifi Counts to Ten</span></span></a>
-    <a class="btn" href="https://music.apple.com/us/artist/fifi-farsilab/6834677055" target="_blank" rel="noopener" style="background:#FA243C;color:#fff"><span class="ico">🎶</span><span>Listen on Apple Music<span class="sub">Fifi &amp; FarsiLab</span></span></a>
-    <a class="btn" href="https://music.youtube.com/channel/UCTX5Sup36EHplqUPojcsk4w" target="_blank" rel="noopener" style="background:#212121;color:#fff"><span class="ico">🎧</span><span>YouTube Music<span class="sub">Fifi &amp; FarsiLab</span></span></a>
-    <a class="btn b-etsy" href="pack.html?p=numbers"><span class="ico">🖨️</span><span>Numbers printables<span class="sub">Flashcards, tracing and more</span></span></a>
+  <section class="pls" aria-label="Playlists">
+    <a class="pl" href="https://open.spotify.com/playlist/0vXn98yQUP2P3IG8Af9Wrt" target="_blank" rel="noopener"><img src="assets/songs/numbers.webp" alt=""><div><b>All of Fifi's kids songs</b><span>Spotify playlist →</span></div></a>
+    <a class="pl" href="https://open.spotify.com/playlist/6XWu9eyWFvzKkzdn4wZEky" target="_blank" rel="noopener"><img src="assets/songs/yalda_party.webp" alt=""><div><b>Yalda songs with Fifi</b><span>Spotify playlist →</span></div></a>
   </section>
+  <p class="also">Also on <a href="https://music.apple.com/us/artist/fifi-farsilab/6834677055" target="_blank" rel="noopener">Apple Music</a> · <a href="https://music.youtube.com/channel/UCTX5Sup36EHplqUPojcsk4w" target="_blank" rel="noopener">YouTube Music</a> · <a href="https://www.youtube.com/@farsilabshop" target="_blank" rel="noopener">YouTube</a></p>
 
-  <footer>
-    <p><a href="our-story.html">Our story</a> · <a href="terms.html">Terms of use &amp; copyright</a> · <a href="privacy.html">Privacy</a></p>
-  </footer>
+  <section class="sgrid" aria-label="Songs">
+    <article class="sc">
+      <div class="sc-img"><span class="snew">New!</span><img src="assets/songs/yalda_party.webp" alt="Yalda Party song cover" width="640" height="640" loading="lazy"></div>
+      <div class="sc-body">
+        <h3><span class="fa">جشن یلدا</span>Yalda Party</h3>
+        <p>Dance with Fifi, Grandma and Grandpa around the korsi.</p>
+        <div class="sc-btns"><a class="sb sb-yt" href="https://youtu.be/tgDJyIFE8gY" target="_blank" rel="noopener">▶ Watch on YouTube</a><a class="sb sb-listen" href="https://distrokid.com/hyperfollow/fifiandfarsilab/yalda-party--" target="_blank" rel="noopener">🎵 Spotify, Apple Music &amp; more</a></div>
+        <a class="sc-pack" href="listen/yalda/">Yalda songs &amp; videos →</a>
+      </div>
+    </article>
+    <article class="sc">
+      <div class="sc-img"><img src="assets/songs/yalda_mobarak.webp" alt="Yalda Mobarak song cover" width="640" height="640" loading="lazy"></div>
+      <div class="sc-body">
+        <h3><span class="fa">یلدا مبارک</span>Yalda Mobarak</h3>
+        <p>A cozy Yalda night song with pomegranates and watermelon.</p>
+        <div class="sc-btns"><a class="sb sb-yt" href="https://youtu.be/I-w2mIvtE38" target="_blank" rel="noopener">▶ Watch on YouTube</a><a class="sb sb-listen" href="https://distrokid.com/hyperfollow/fifiandfarsilab/---yalda-mobarak" target="_blank" rel="noopener">🎵 Spotify, Apple Music &amp; more</a></div>
+        <a class="sc-pack" href="listen/yalda/">Yalda songs &amp; videos →</a>
+      </div>
+    </article>
+    <article class="sc">
+      <div class="sc-img"><span class="snew">New!</span><img src="assets/songs/shapes.webp" alt="Shapes song cover" width="640" height="640" loading="lazy"></div>
+      <div class="sc-body">
+        <h3><span class="fa">شکل‌ها با فی‌فی</span>Shapes</h3>
+        <p>Circles, squares, stars and hearts with Fifi.</p>
+        <div class="sc-btns"><a class="sb sb-listen" href="https://open.spotify.com/artist/0EZk156UrCbAj2r585QUzs" target="_blank" rel="noopener">🎵 Spotify</a><a class="sb sb-ghost" href="https://music.apple.com/us/artist/fifi-farsilab/6834677055" target="_blank" rel="noopener">Apple Music</a></div>
+        <a class="sc-pack" href="listen/shapes/">Shapes songs &amp; videos →</a>
+      </div>
+    </article>
+    <article class="sc">
+      <div class="sc-img"><span class="snew">New!</span><img src="assets/songs/animals.webp" alt="What Does It Say? song cover" width="640" height="640" loading="lazy"></div>
+      <div class="sc-body">
+        <h3><span class="fa">صدای حیوونا</span>What Does It Say?</h3>
+        <p>What does the cow say? Sing the animal sounds in Farsi.</p>
+        <div class="sc-btns"><a class="sb sb-listen" href="https://open.spotify.com/artist/0EZk156UrCbAj2r585QUzs" target="_blank" rel="noopener">🎵 Spotify</a><a class="sb sb-ghost" href="https://music.apple.com/us/artist/fifi-farsilab/6834677055" target="_blank" rel="noopener">Apple Music</a></div>
+        <a class="sc-pack" href="listen/animals/">Animals songs &amp; videos →</a>
+      </div>
+    </article>
+    <article class="sc">
+      <div class="sc-img"><span class="snew">New!</span><img src="assets/songs/firstwords.webp" alt="What Is This? song cover" width="640" height="640" loading="lazy"></div>
+      <div class="sc-body">
+        <h3><span class="fa">این چیه؟</span>What Is This?</h3>
+        <p>Point and name everyday things in Farsi.</p>
+        <div class="sc-btns"><a class="sb sb-listen" href="https://open.spotify.com/artist/0EZk156UrCbAj2r585QUzs" target="_blank" rel="noopener">🎵 Spotify</a><a class="sb sb-ghost" href="https://music.apple.com/us/artist/fifi-farsilab/6834677055" target="_blank" rel="noopener">Apple Music</a></div>
+        <a class="sc-pack" href="listen/firstwords/">First Words songs &amp; videos →</a>
+      </div>
+    </article>
+    <article class="sc">
+      <div class="sc-img"><img src="assets/songs/alphabet.webp" alt="Fifi Sings the Alphabet song cover" width="640" height="640" loading="lazy"></div>
+      <div class="sc-body">
+        <h3><span class="fa">الفبا با فی‌فی</span>Fifi Sings the Alphabet</h3>
+        <p>Sing the Farsi letters from آ to ی.</p>
+        <div class="sc-btns"><a class="sb sb-yt" href="https://youtu.be/AMICQs6eOkU" target="_blank" rel="noopener">▶ Watch on YouTube</a><a class="sb sb-listen" href="https://distrokid.com/hyperfollow/fifiandfarsilab/fifi-sings-the-alphabet---" target="_blank" rel="noopener">🎵 Spotify, Apple Music &amp; more</a></div>
+        <a class="sc-pack" href="listen/alphabet/">Alphabet songs &amp; videos →</a>
+      </div>
+    </article>
+    <article class="sc">
+      <div class="sc-img"><img src="assets/songs/fruits.webp" alt="Fifi's Fruit & Veg Song song cover" width="640" height="640" loading="lazy"></div>
+      <div class="sc-body">
+        <h3><span class="fa">سبد سبد، میوه می‌خریم</span>Fifi's Fruit &amp; Veg Song</h3>
+        <p>A trip to the market for fruits and vegetables.</p>
+        <div class="sc-btns"><a class="sb sb-yt" href="https://youtu.be/ESKrb3_M_nM" target="_blank" rel="noopener">▶ Watch on YouTube</a><a class="sb sb-listen" href="https://distrokid.com/hyperfollow/fifiandfarsilab/fifis-fruit--veg-song----" target="_blank" rel="noopener">🎵 Spotify, Apple Music &amp; more</a></div>
+        <a class="sc-pack" href="listen/fruits/">Fruits &amp; Vegetables songs &amp; videos →</a>
+      </div>
+    </article>
+    <article class="sc">
+      <div class="sc-img"><img src="assets/songs/colors.webp" alt="Fifi Sings the Colors song cover" width="640" height="640" loading="lazy"></div>
+      <div class="sc-body">
+        <h3><span class="fa">رنگی رنگی با فی‌فی</span>Fifi Sings the Colors</h3>
+        <p>Paint a rainbow and sing the colors in Farsi.</p>
+        <div class="sc-btns"><a class="sb sb-yt" href="https://youtu.be/4ukRZ1Gfvm0" target="_blank" rel="noopener">▶ Watch on YouTube</a><a class="sb sb-listen" href="https://distrokid.com/hyperfollow/fifiandfarsilab/fifi-sings-the-colors----" target="_blank" rel="noopener">🎵 Spotify, Apple Music &amp; more</a></div>
+        <a class="sc-pack" href="listen/colors/">Colors songs &amp; videos →</a>
+      </div>
+    </article>
+    <article class="sc">
+      <div class="sc-img"><img src="assets/songs/numbers.webp" alt="Fifi Counts to Ten song cover" width="640" height="640" loading="lazy"></div>
+      <div class="sc-body">
+        <h3><span class="fa">فی‌فی می‌شمره</span>Fifi Counts to Ten</h3>
+        <p>Count from 1 to 10 with Fifi and her balloons.</p>
+        <div class="sc-btns"><a class="sb sb-yt" href="https://youtu.be/dV1qe6AHpTk" target="_blank" rel="noopener">▶ Watch on YouTube</a><a class="sb sb-listen" href="https://distrokid.com/hyperfollow/fifiandfarsilab/fifi-counts-to-ten--" target="_blank" rel="noopener">🎵 Spotify, Apple Music &amp; more</a></div>
+        <a class="sc-pack" href="listen/numbers/">Numbers songs &amp; videos →</a>
+      </div>
+    </article>
+  </section>
 </div>
+
+<footer>
+  <div class="wrap"><p><b>© 2026 FarsiLab. All rights reserved.</b> <a href="contact.html">Contact us</a> · <a href="our-story.html">Our story</a> · <a href="terms.html">Terms of use &amp; copyright</a> · <a href="privacy.html">Privacy</a></p></div>
+</footer>
 </body>
 </html>
