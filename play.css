@@ -114,26 +114,16 @@ body.playing { overflow: hidden; }
 .pbody p { font-size: 15px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .actions { gap: 6px; }
 .pbtn.etsy { font-size: 17px; min-height: 50px; padding: 11px 14px; box-shadow: 0 4px 0 #b9650a; }
-.pbtn.code { background: transparent; border: 0; min-height: 44px; padding: 6px; font-size: 16px; text-decoration: underline; text-underline-offset: 3px; }
+.actions .pbtn.code { background: transparent; border: 0; min-height: 44px; padding: 6px; font-size: 16px; text-decoration: underline; text-underline-offset: 3px; }
 .pbtn.go { box-shadow: 0 4px 0 var(--teal-d); }
-
-/* Look B: app shelf, one row per pack that slides sideways */
-body[data-look="b"] .shelf .play-grid { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(230px, 250px); grid-template-columns: none; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 4px 14px; gap: 14px; }
-body[data-look="b"] .pcard { scroll-snap-align: start; }
-body[data-look="b"] .pbody p { display: none; }
-body[data-look="b"] .shelf.other .play-grid { grid-auto-columns: minmax(180px, 200px); }
-
-/* Look C: big covers, title on the picture, two small buttons side by side */
-body[data-look="c"] .play-grid { grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 14px; }
-body[data-look="c"] .pbody p { display: none; }
-body[data-look="c"] .tile { aspect-ratio: 4 / 3.6; }
-body[data-look="c"] .pbody { padding: 10px 10px 12px; }
-body[data-look="c"] .pbody h3 { font-size: 17px; }
-body[data-look="c"] .pbody h3 .fa { font-size: 16px; }
-body[data-look="c"] .actions:not(:has(.go)) { grid-template-columns: 1fr; }
-body[data-look="c"] .pbtn.etsy { font-size: 14px; min-height: 44px; padding: 8px 8px; line-height: 1.2; }
 
 /* "More packs" (not unlocked yet) stay smaller */
 .shelf.other .play-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
 .shelf.other .pbody p { display: none; }
 .shelf.other .shelf-h { font-size: 24px; }
+
+/* Pack tabs: jump to a pack's shelf */
+.pack-tabs { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 8px; scroll-snap-type: x proximity; }
+.pack-tabs a { flex: none; scroll-snap-align: start; display: inline-flex; align-items: center; min-height: 44px; padding: 6px 16px; border-radius: 999px; background: #fff; color: var(--teal); font-weight: 800; text-decoration: none; box-shadow: 0 3px 10px rgba(4,119,118,.12); border: 2px solid transparent; }
+.pack-tabs a:hover, .pack-tabs a:focus-visible { border-color: var(--teal); }
+.shelf { scroll-margin-top: 90px; }

@@ -202,6 +202,10 @@ const PLAY_PACKS = [
     const fanote = document.createElement("p"); fanote.className = "fa-note";
     fanote.innerHTML = "<b>Spoken and written Farsi:</b> stories and songs use everyday spoken Farsi. Cards and word games use written Farsi. Both are right.";
     grid.appendChild(fanote);
+    const tabs = document.createElement("nav"); tabs.className = "pack-tabs"; tabs.setAttribute("aria-label", "Packs");
+    tabs.innerHTML = order.map(x => '<a href="#shelf-' + x.p.id + '">' + x.p.emoji + " " + x.p.title + "</a>").join("");
+    tabs.onclick = e => { const a = e.target.closest("a"); if (!a) return; e.preventDefault(); const sh = $(a.getAttribute("href").slice(1)); if (sh) sh.scrollIntoView({ behavior: "smooth", block: "start" }); };
+    grid.insertBefore(tabs, fanote);
     let moreDone = false;
     order.forEach(x => {
       const other = anyMine && !x.mine;
@@ -413,8 +417,6 @@ const PLAY_PACKS = [
     }
   }
 
-  // Preview of the 3 looks: play.html?look=b or ?look=c (remove after the pick)
-  const lk = new URLSearchParams(location.search).get("look"); if (/^[abc]$/.test(lk || "")) document.body.dataset.look = lk;
   // Already opened from the home screen: no need to show the "Add to home screen" guide.
   if (window.matchMedia("(display-mode: standalone)").matches || navigator.standalone) document.body.classList.add("standalone");
   render();
