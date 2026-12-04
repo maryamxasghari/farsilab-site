@@ -129,7 +129,8 @@ const PLAY_BUNDLES = [
 // Shelves: the Play page shows one shelf per pack. The read-aloud story is the first card on its shelf.
 // Packs this device has unlocked come first; the others show below under "More packs", smaller.
 const PLAY_PACKS = [
-  { id: "yalda", title: "Yalda", fa: "یلدا", emoji: "🌙",
+  { id: "yalda", title: "Yalda", fa: "یلدا", emoji: "🌙", night: true,
+    buy: { label: "🎁 Free with the Complete Bundle", note: "All 8 Yalda games come free with the Yalda Complete Bundle on Etsy." },
     items: ["yalda-story", "yalda-memory", "yalda-shadow", "yalda-word", "yalda-count", "yalda-color", "yalda-search", "yalda-sh"] },
   { id: "numbers", title: "Numbers", fa: "عددها", emoji: "🔢",
     items: ["numbers-story", "number-cards", "numbers-game", "count-feed", "trace-numbers", "find-numbers", "color-numbers", "count-to-100"] },
@@ -137,23 +138,7 @@ const PLAY_PACKS = [
   { id: "alphabet", title: "Alphabet", fa: "الفبا", emoji: "🔤", items: ["trace-letters", "build-word"] },
   { id: "animals", title: "Animals", fa: "حیوان‌ها", emoji: "🦒", items: ["shadow-match", "memory-pairs"] }
 ];
-(function () {
-  const css = document.createElement("style");
-  css.textContent =
-    ".shelves{display:flex;flex-direction:column;gap:30px;margin-top:22px}" +
-    ".shelf .play-grid{margin-top:12px}" +
-    ".shelf-h{margin:0;font-size:clamp(24px,4vw,32px);line-height:1.2;color:var(--teal);font-weight:800;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}" +
-    ".shelf-h .fa{font-family:Vazirmatn,sans-serif;font-weight:700;font-size:.8em;direction:rtl}" +
-    ".shelf-sub{margin:4px 0 0;color:#6b6660}" +
-    ".more-packs{margin:12px 0 -14px;font-size:22px;font-weight:800;border-top:2px dashed #e3d9c8;padding-top:22px}" +
-    ".shelf.other .play-grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}" +
-    ".shelf.other .pbody p{display:none}" +
-    ".shelf.other .shelf-h{font-size:22px}" +
-    ".shelf.other .tile .art{font-size:56px}" +
-    ".listen-link{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;padding:6px 14px;border:2px solid var(--teal);border-radius:999px;color:var(--teal);font-weight:700;text-decoration:none}" +
-    ".fa-note{margin:0;background:#fff;border-radius:14px;padding:10px 14px;color:#555;font-size:15px}";
-  document.head.appendChild(css);
-})();
+
 (function () {
   const STORE = "farsilab_play_codes", ROUNDS = 150000;
   const $ = id => document.getElementById(id);
@@ -195,7 +180,9 @@ const PLAY_PACKS = [
     const t = $("toast"); t.textContent = text; t.className = "toast " + (ok ? "ok" : "bad"); t.hidden = false;
   }
 
+  const packOf = id => PLAY_PACKS.find(p => p.items.includes(id)) || {};
   function tileArt(it) {
+    if (it.cover !== false) return '<img class="cover" src="assets/play/' + it.id + '.webp?v=1" alt="" loading="lazy" decoding="async" width="800" height="600">';
     if (it.art === "blobs") {
       const cs = ["#E53935", "#1E78D2", "#FFCE54", "#469628", "#F28C1E", "#7846C8"];
       return '<div class="blobs">' + cs.map(c => '<i style="--c:' + c + '"></i>').join("") + "</div>";
@@ -215,6 +202,10 @@ const PLAY_PACKS = [
     const fanote = document.createElement("p"); fanote.className = "fa-note";
     fanote.innerHTML = "<b>Spoken and written Farsi:</b> stories and songs use everyday spoken Farsi. Cards and word games use written Farsi. Both are right.";
     grid.appendChild(fanote);
+    const tabs = document.createElement("nav"); tabs.className = "pack-tabs"; tabs.setAttribute("aria-label", "Packs");
+    tabs.innerHTML = order.map(x => '<a href="#shelf-' + x.p.id + '">' + x.p.emoji + " " + x.p.title + "</a>").join("");
+    tabs.onclick = e => { const a = e.target.closest("a"); if (!a) return; e.preventDefault(); const sh = $(a.getAttribute("href").slice(1)); if (sh) sh.scrollIntoView({ behavior: "smooth", block: "start" }); };
+    grid.insertBefore(tabs, fanote);
     let moreDone = false;
     order.forEach(x => {
       const other = anyMine && !x.mine;
@@ -222,10 +213,11 @@ const PLAY_PACKS = [
       const sec = document.createElement("section");
       sec.className = "shelf" + (other ? " other" : ""); sec.id = "shelf-" + x.p.id;
       const n = x.items.length;
-      sec.innerHTML = '<h2 class="shelf-h">' + x.p.emoji + " " + x.p.title + (x.p.fa ? '<span class="fa">' + x.p.fa + "</span>" : "") + "</h2>" +
+      sec.innerHTML = '<div class="shelf-top' + (x.p.night ? " night" : "") + '" data-pack="' + x.p.id + '"><h2 class="shelf-h">' + x.p.emoji + " " + x.p.title + (x.p.fa ? '<span class="fa">' + x.p.fa + "</span>" : "") + "</h2>" +
         '<p class="shelf-sub">' + n + (n === 1 ? " game" : " games and activities") + (x.mine ? " · unlocked on this device" : "") + "</p>" +
+        (x.p.buy && !x.mine ? '<p class="buy-note">' + x.p.buy.note + "</p>" : "") +
         (x.p.id !== "more" ? '<a class="listen-link" href="listen/' + x.p.id + '/">🎵 Watch &amp; Listen: free songs and videos</a>' : "") +
-        '<div class="play-grid"></div>';
+        '</div><div class="play-grid"></div>';
       grid.appendChild(sec);
       shelfGrid[x.p.id] = sec.querySelector(".play-grid");
       x.items.forEach(it => { shelfGrid["item:" + it.id] = shelfGrid[x.p.id]; });
@@ -237,15 +229,15 @@ const PLAY_PACKS = [
       card.innerHTML =
         '<div class="tile" style="--bg:' + it.bg + '">' + tileArt(it) +
           '<span class="kind">' + it.kind + "</span>" +
-          '<div class="lock" aria-hidden="true"><span>🔒</span></div></div>' +
+          (open ? '<span class="badge play" aria-hidden="true">▶</span>' : it.soon ? '<span class="badge soon">Soon</span>' : '<span class="badge locked" title="Locked">🔒</span>') + "</div>" +
         '<div class="pbody"><h3>' + it.title + '<span class="fa">' + it.fa + "</span></h3>" +
           "<p>" + it.blurb + "</p>" +
           (open
             ? '<div class="state unlocked">✓ Unlocked on this device</div><div class="actions"><button class="pbtn go" type="button" data-play>▶ Play</button></div>'
             : it.soon ? '<div class="state soon">⏳ Coming soon</div>'
-            : '<div class="state locked">🔒 Locked</div><div class="actions">' +
-              '<a class="pbtn etsy" target="_blank" rel="noopener" href="' + (it.etsy || shop) + '">Get it on Etsy</a>' +
-              '<button class="pbtn code" type="button" data-code>I have a code</button>' +
+            : '<div class="actions">' +
+              '<a class="pbtn etsy" target="_blank" rel="noopener" href="' + (it.etsy || shop) + '">' + ((packOf(it.id).buy || {}).label || "Get it on Etsy") + '</a>' +
+              '<button class="pbtn code" type="button" data-code>🔑 I have a code</button>' +
               '<form class="codebox" hidden><input type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX" aria-label="Unlock code for ' + it.title + '">' +
               '<button class="pbtn go" type="submit">Unlock</button><div class="err" role="alert"></div></form></div>') +
         "</div>";
@@ -253,6 +245,7 @@ const PLAY_PACKS = [
 
       const playBtn = card.querySelector("[data-play]");
       if (playBtn) playBtn.onclick = () => play(it, playBtn);
+      if (playBtn) { const t = card.querySelector(".tile"); t.style.cursor = "pointer"; t.onclick = () => play(it, playBtn); }
       const codeBtn = card.querySelector("[data-code]");
       if (codeBtn) {
         const form = card.querySelector("form"), input = form.querySelector("input"), err = form.querySelector(".err");
