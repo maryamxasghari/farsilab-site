@@ -56,3 +56,4 @@ html { scroll-padding-top: 84px; }
 /* Play page: the game player and QR scanner cover the navigation */
 .player { z-index: 80 !important; }
 .scanner { z-index: 90 !important; }
+.has-nav .lhero .logo { display: none; }
