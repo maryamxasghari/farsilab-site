@@ -1,0 +1,59 @@
+/* Site navigation (Dec 2026, design B "App style"): sticky top bar with tabs; on phones a bottom tab bar with Fifi icons. */
+html { scroll-padding-top: 84px; }
+.dn { position: sticky; top: 0; z-index: 50; background: var(--cream); border-bottom: 3px solid var(--sun); }
+.dn-in { max-width: 1140px; margin: 0 auto; padding: 0 20px; display: flex; align-items: center; gap: 18px; min-height: 64px; }
+.dn-logo img { height: 56px; width: auto; display: block; }
+.dn-tabs { display: flex; gap: 4px; flex: 1; justify-content: center; }
+.dn-tabs a { text-decoration: none; font-weight: 800; font-size: 16px; color: var(--teal-d); padding: 10px 14px; border-radius: 999px; white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center; }
+.dn-tabs a:hover { background: rgba(4,119,118,.08); }
+.dn-tabs a[aria-current] { background: var(--teal); color: #fff; }
+.dn-cta { text-decoration: none; font-weight: 800; color: #fff; background: #D42A60; border-radius: 999px; padding: 10px 18px; white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center; box-shadow: var(--shadow); }
+.dn a:focus-visible, .dn-bar a:focus-visible { outline: 4px solid var(--sun); outline-offset: 3px; }
+.dn-bar { display: none; }
+.has-nav .hero3 .logo, .has-nav .hero .logo { display: none; }
+.has-nav .back.top, .has-nav .back-top { display: none; }
+
+@media (max-width: 900px) {
+  .dn-tabs { display: none; }
+  .dn-in { justify-content: space-between; min-height: 58px; padding: 0 14px; }
+  .dn-logo img { height: 48px; }
+  .dn-cta { padding: 8px 16px; font-size: 15px; }
+  .dn-bar { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: #fff; box-shadow: 0 -6px 20px rgba(4,119,118,.16); border-radius: 22px 22px 0 0; padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); }
+  .dn-bar a { display: flex; flex-direction: column; align-items: center; text-decoration: none; color: var(--gray); font-weight: 800; font-size: 12px; padding: 4px 0; border-radius: 16px; min-height: 52px; }
+  .dn-bar img { width: 34px; height: 34px; object-fit: contain; }
+  .dn-bar a[aria-current] { color: var(--teal); background: #e4f3f2; }
+  body.has-nav { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+  .has-nav .hero3 .cta-free { display: none; }
+  .has-nav .hero3 .cta { flex: 1 1 100%; }
+}
+@media (max-width: 640px) {
+  .has-nav .hero3 { padding-top: 14px; }
+  .has-nav .hero3 h1 { grid-row: 1; }
+  .has-nav .hero3 .hero-fifi { grid-row: 1; }
+  .has-nav .hero3 .lead { grid-row: 2; }
+  .has-nav .hero3 .cta-row { grid-row: 3; }
+  .has-nav .hero3 .trust { grid-row: 4; }
+}
+
+/* Home: About card and Contact */
+.about-teaser { display: grid; grid-template-columns: 150px 1fr; gap: 24px; align-items: center; background: #fff; border-radius: 30px; padding: 22px 30px; box-shadow: var(--shadow); max-width: 900px; margin: 46px auto; }
+.about-teaser img { width: 150px; height: auto; }
+.about-teaser h2 { text-align: left; } .about-teaser h2 .fa { text-align: left; }
+.about-teaser p { margin: 6px 0 12px; color: var(--gray); }
+.about-teaser .brand { font-style: italic; font-weight: 700; color: var(--teal-d); font-size: 16px; }
+.about-btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; background: var(--teal); color: #fff; font-weight: 800; text-decoration: none; }
+.contact { text-align: center; }
+.contact-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 16px; }
+.contact-row a { display: inline-flex; gap: 8px; align-items: center; min-height: 52px; padding: 0 22px; border-radius: 999px; background: #fff; border: 3px solid var(--teal); color: var(--teal-d); font-weight: 800; text-decoration: none; }
+.contact .mail { margin: 12px 0 0; color: var(--gray); font-size: 15px; }
+@media (max-width: 640px) {
+  .about-teaser { grid-template-columns: 84px 1fr; gap: 14px; padding: 18px 16px; margin: 34px 0; border-radius: 24px; }
+  .about-teaser img { width: 84px; }
+  .about-teaser h2 { font-size: 24px; }
+  .about-teaser p { font-size: 16px; line-height: 1.45; }
+  .contact-row a { flex: 1 1 100%; justify-content: center; }
+}
+/* Play page: the game player and QR scanner cover the navigation */
+.player { z-index: 80 !important; }
+.scanner { z-index: 90 !important; }
+.has-nav .lhero .logo { display: none; }
