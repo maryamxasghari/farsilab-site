@@ -18,10 +18,14 @@
 <link rel="stylesheet" href="../../nav.css?v=20261204a">
 <style>
 .gift{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px;align-items:center;text-align:left}
-.gift img{width:100%;border-radius:18px;box-shadow:0 10px 26px rgba(0,0,0,.18)}
+.gift img{width:100%;max-width:420px;height:auto;aspect-ratio:600/776;object-fit:contain;justify-self:center;border-radius:18px;box-shadow:0 10px 26px rgba(0,0,0,.18)}
 .gift ul{margin:8px 0 14px;padding-left:20px}
 .gift .lrow{justify-content:flex-start}
 .small{font-size:15px;color:#666}
+.lbtn{transition:background .15s,color .15s}
+.lbtn:hover,.lbtn:focus-visible{background:var(--teal-d);color:#fff}
+.lbtn.ghost:hover,.lbtn.ghost:focus-visible,.lbtn.ghost:active,.lbtn.ghost.done{background:var(--teal);color:#fff;border-color:var(--teal)}
+.lbtn:active{transform:translateY(1px)}
 @media(max-width:700px){.gift{grid-template-columns:1fr;text-align:center}.gift .lrow{justify-content:center}.gift ul{text-align:left}}
 </style>
 </head>
@@ -78,5 +82,6 @@
     <p class="small">Free for your family and your own classroom. Please share this page's link instead of the file: farsilabshop.com/free/yalda</p>
   </section>
 </div>
+<script>for(const a of document.querySelectorAll(".gift .lbtn"))a.addEventListener("click",()=>a.classList.add("done"));</script>
 </body>
 </html>
