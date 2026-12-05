@@ -17,25 +17,25 @@ const PACKS = {
   numbers: {
     title: "Numbers 0 to 10 Bundle", fa: "اعداد ۰ تا ۱۰", price: "$5.50",
     blurb: "Flashcards and a counting eBook for learning Farsi numbers.",
-    includes: ["Picture, number, word and dot flashcards", "15-page counting eBook", "Color and Ink Saver, US Letter and A4", "iPad edition"],
+    includes: ["Picture, number, word and dot flashcards", "15-page counting eBook", "Color and Ink Saver, US Letter", "iPad edition"],
     card: "assets/pack_numbers.webp", samples: 3, etsy: ""
   },
   colors: {
     title: "Colors Bundle", fa: "رنگ‌ها", price: "$7.00",
     blurb: "12 colors and 72 pictures as flashcards and a picture eBook.",
-    includes: ["Color flashcards with Farsi, Finglish and English", "Picture eBook, 6 objects for every color", "Color and Ink Saver, US Letter and A4", "iPad edition"],
+    includes: ["Color flashcards with Farsi, Finglish and English", "Picture eBook, 6 objects for every color", "Color and Ink Saver, US Letter", "iPad edition"],
     card: "assets/pack_colors.webp", samples: 3, etsy: ""
   },
   fruits: {
     title: "Fruits & Vegetables Bundle", fa: "میوه‌ها و سبزیجات", price: "$7.00",
     blurb: "56 fruit and vegetable words as flashcards and a picture eBook.",
-    includes: ["56 flashcards with Farsi, Finglish and English", "Picture eBook", "Color and Ink Saver, US Letter and A4", "iPad edition"],
+    includes: ["56 flashcards with Farsi, Finglish and English", "Picture eBook", "Color and Ink Saver, US Letter", "iPad edition"],
     card: "assets/pack_fruits.webp", samples: 3, etsy: ""
   },
   firstwords: {
     title: "First Words Bundle", fa: "اولین کلمه‌ها", price: "$7.00",
     blurb: "36 everyday first words as flashcards and a picture eBook.",
-    includes: ["36 flashcards with Farsi, Finglish and English", "Picture eBook", "Color and Ink Saver, US Letter and A4", "iPad edition"],
+    includes: ["36 flashcards with Farsi, Finglish and English", "Picture eBook", "Color and Ink Saver, US Letter", "iPad edition"],
     card: "assets/pack_firstwords.webp", samples: 3, etsy: ""
   }
 };
