@@ -1,7 +1,7 @@
 // FarsiLab offline helper: keeps the Play page and its games on the device so they work without internet.
 // Pages and games: try the internet first (so updates arrive), use the saved copy when offline.
 // Fonts: use the saved copy first.
-const CACHE = "farsilab-v30";
+const CACHE = "farsilab-v31";
 const CORE = [
   "./", "index.html", "contact.html", "faq.html", "our-story.html", "play.html", "songs.html", "assets/song_fifi_counts.webp", "styles.css?v=20261203a", "nav.css?v=20261204a", "assets/icons/fifi_heart.webp", "assets/icons/fifi_shop.webp", "assets/icons/fifi_games.webp", "assets/icons/fifi_youtube.webp", "play.css?v=20261204c", "play.js?v=20261204c", "packs.js?v=20261205a",
   "manifest.webmanifest?v=2", "assets/favicon.png", "assets/apple-touch-icon.png?v=2", "assets/icon-192.png?v=2", "assets/icon-512.png?v=2",
