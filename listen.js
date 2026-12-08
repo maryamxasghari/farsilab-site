@@ -6,7 +6,8 @@ const LISTEN_MUSIC = {
   spotify: "https://open.spotify.com/artist/0EZk156UrCbAj2r585QUzs",
   apple: "https://music.apple.com/us/artist/fifi-farsilab/6834677055",
   ytmusic: "https://music.youtube.com/channel/UCTX5Sup36EHplqUPojcsk4w",
-  youtube: "https://www.youtube.com/@farsilabshop"
+  youtube: "https://www.youtube.com/@farsilabshop",
+  subscribe: "https://www.youtube.com/@farsilabshop?sub_confirmation=1"
 };
 const LISTEN_PACKS = {
   yalda:      { title: "Yalda", fa: "یلدا", emoji: "🌙", song: "I-w2mIvtE38", songTitle: "Yalda Mobarak", song2: "tgDJyIFE8gY", song2Title: "Yalda Party", words: "LVVIkc2-xMU", story: "B6ggYTb94uE", etsy: "https://www.etsy.com/listing/4628096364", play: true },
@@ -38,7 +39,8 @@ const LISTEN_PACKS = {
       "<h1>" + p.emoji + " " + esc(p.title) + '<span class="fa">' + esc(p.fa) + "</span></h1>" +
       '<p class="lead">Watch &amp; Listen with Fifi. Free songs and videos that go with the ' + esc(p.title) + " pack.</p></header>" +
     '<div class="ltip"><b>Watch together.</b> Say the words out loud with your child after Fifi. ' +
-      "Tip: on YouTube, turn autoplay off so the next video does not start by itself.</div>" +
+      "Tip: on YouTube, turn autoplay off so the next video does not start by itself. " +
+      '<a href="' + LISTEN_MUSIC.subscribe + '" target="_blank" rel="noopener">Subscribe to Fifi on YouTube</a> for new videos.</div>' +
     '<div class="ltip fa-note"><b>Spoken and written Farsi:</b> books and songs use everyday spoken Farsi (like «زمستون»). Cards use written Farsi (like «زمستان»). Both are right.</div>' +
     vid(p.song, p.songTitle ? "Song: " + esc(p.songTitle) : "Song", "آهنگ") +
     (p.song2 ? vid(p.song2, "Song: " + esc(p.song2Title || ""), "آهنگ") : "") +
@@ -51,5 +53,6 @@ const LISTEN_PACKS = {
     '<section class="lcard more"><h2>More with Fifi</h2><div class="lrow">' +
       (p.play ? '<a class="lbtn" href="../../play.html#shelf-' + id + '">🎮 Games (with your code)</a>' : "") +
       '<a class="lbtn ghost" href="' + (p.etsy || shop) + '" target="_blank" rel="noopener">🖨️ Get the printables on Etsy</a>' +
-      '<a class="lbtn ghost" href="' + LISTEN_MUSIC.youtube + '" target="_blank" rel="noopener">▶️ FarsiLab on YouTube</a></div></section>';
+      '<a class="lbtn" style="background:#E53935" href="' + LISTEN_MUSIC.subscribe + '" target="_blank" rel="noopener">🔔 Subscribe on YouTube</a>' +
+      '<a class="lbtn ghost" href="../../free/">🎁 More free things</a></div></section>';
 })();
