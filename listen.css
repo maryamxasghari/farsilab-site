@@ -14,3 +14,11 @@
 .lbtn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 18px; border-radius: 999px; background: var(--teal); color: #fff; font-weight: 700; text-decoration: none; }
 .lbtn.ghost { background: #fff; color: var(--teal); border: 2px solid var(--teal); }
 .soon { margin: 6px 0; color: #777; font-weight: 600; }
+
+/* Subscribe on YouTube band (Made-for-kids videos can't show end-screen buttons, so we ask here) */
+.ysub { display: flex; align-items: center; gap: 14px; margin: 16px 0; padding: 14px 18px; border-radius: 22px; background: #E53935; color: #fff; text-decoration: none; box-shadow: 0 6px 18px rgba(229,57,53,.25); }
+.ysub:hover, .ysub:focus-visible { background: #c62828; }
+.ysub-ic { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: #fff; color: #E53935; font-size: 24px; }
+.ysub b { display: block; font-size: 19px; line-height: 1.2; }
+.ysub .fa { display: block; font-style: normal; font-weight: 700; font-size: 17px; margin-top: 2px; }
+.ysub small { display: block; font-size: 14px; opacity: .95; margin-top: 2px; }
