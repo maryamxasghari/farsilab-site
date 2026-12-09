@@ -12,17 +12,17 @@ const PLAY_ITEMS = [
   },
   {
     id: "trace-letters", kind: "Activity", title: "Trace the letters", fa: "تمرین نوشتن",
-    blurb: "Trace big Farsi letters with a finger. Fifi checks the tracing and gives a star for each letter.",
+    blurb: "Trace all the Farsi letters with a finger, five at a time. Fifi checks every part, even the dots, and Maryam says each letter's name.",
     art: "آ ب", bg: "#DDF1F0", etsy: "", soon: true
   },
   {
     id: "build-word", kind: "Activity", title: "Build the word", fa: "کلمه بساز",
-    blurb: "Put the letters in their places, right to left, and build animal words like فیل with Fifi.",
+    blurb: "Put the letters in their places, right to left, and build alphabet words like توپ and گل with Fifi.",
     art: "ف ی ل", bg: "#FCE4EC", etsy: "", soon: true
   },
   {
     id: "sort-baskets", kind: "Game", title: "Sort the colors", fa: "رنگ‌ها را جدا کن",
-    blurb: "Drag each fruit and friend into the basket of its color, red or yellow.",
+    blurb: "Put each picture into the basket of its color: red, yellow, blue, green and more.",
     art: "🧺", bg: "#FFF1D0", etsy: "", soon: true
   },
   {
@@ -71,8 +71,8 @@ const PLAY_ITEMS = [
     art: "۱۲۳", bg: "#FFF3E0", etsy: "https://www.etsy.com/listing/510307805/farsipersian-numbers-flashcards-1-10", soon: true
   },
   {
-    id: "numbers-story", kind: "Story", title: "Fifi counts (read-aloud story)", fa: "فی‌فی می‌شمارد",
-    blurb: "A 12-page read-aloud story: count from one to ten with Fifi through her day. Tap to hear each page.",
+    id: "numbers-story", kind: "Story", title: "A Gift for Mom (read-aloud story)", fa: "یه هدیه برای مامان",
+    blurb: "A read-aloud story in Maryam's voice: Fifi counts from one to ten and makes a gift for Mom. Each word lights up as she reads.",
     art: "📖", bg: "#E8F5E9", etsy: "", soon: true
   },
   {
@@ -114,6 +114,216 @@ const PLAY_ITEMS = [
     id: "yalda-sh", kind: "Game", title: "Find the sh sound", fa: "صدای «ش» را پیدا کن!",
     blurb: "Which pictures have the sound ش? Find شمع, موش, کفش and more.",
     art: "ش", bg: "#FCE4EC", etsy: "https://www.etsy.com/listing/4628096364"
+  },
+  {
+    id: "colors-memory", kind: "Game", title: "Color memory pairs", fa: "جفت‌های رنگی",
+    blurb: "Turn over two cards and match each color picture, like قرمز and نارنجی, with its Farsi word. Hear each word in Maryam's voice.",
+    art: "🃏", bg: "#FCE4EC", etsy: "", soon: true
+  },
+  {
+    id: "colors-word", kind: "Activity", title: "Build the color words", fa: "اسم رنگ‌ها را بساز",
+    blurb: "Put the letters in their places, right to left, and build color words like قرمز and نارنجی.",
+    art: "ز ر د", bg: "#FFF1D0", etsy: "", soon: true
+  },
+  {
+    id: "colors-color", kind: "Activity", title: "Color coloring", fa: "رنگ‌آمیزی",
+    blurb: "Pick a color and tap inside a shape to fill it, or paint by number.",
+    art: "🎨", bg: "#FFF3E0", etsy: "", soon: true
+  },
+  {
+    id: "colors-search", kind: "Game", title: "Color word search", fa: "رنگ‌ها را پیدا کن",
+    blurb: "Slide your finger across the letters, or tap the first and last letter, to find words like قرمز and نارنجی.",
+    art: "🔍", bg: "#F3E5F5", etsy: "", soon: true
+  },
+  {
+    id: "colors-count", kind: "Game", title: "Count the colors", fa: "بشمار!",
+    blurb: "Count the pictures, then tap the Farsi number from ۱ to ۱۰.",
+    art: "۵", bg: "#E0F2F1", etsy: "", soon: true
+  },
+  {
+    id: "colors-story", kind: "Story", title: "Colors with Fifi (read-aloud story)", fa: "رنگ‌ها با فی‌فی",
+    blurb: "A read-aloud book in Maryam's voice. Each word lights up as she reads. Tap to hear each page.",
+    art: "📖", bg: "#E8F5E9", etsy: "", soon: true
+  },
+  {
+    id: "animals-word", kind: "Activity", title: "Build animal words", fa: "اسم حیوان‌ها را بساز",
+    blurb: "Put the letters in their places, right to left, and build animal words like فیل and زرافه.",
+    art: "ف ی ل", bg: "#FFF1D0", etsy: "", soon: true
+  },
+  {
+    id: "animals-count", kind: "Game", title: "Count the animals", fa: "بشمار!",
+    blurb: "Count the pictures, then tap the Farsi number from ۱ to ۱۰.",
+    art: "۵", bg: "#FFF3E0", etsy: "", soon: true
+  },
+  {
+    id: "animals-color", kind: "Activity", title: "Animal coloring", fa: "رنگ‌آمیزی حیوان‌ها",
+    blurb: "Pick a color and tap inside a shape to fill it, or paint by number.",
+    art: "🎨", bg: "#F3E5F5", etsy: "", soon: true
+  },
+  {
+    id: "animals-search", kind: "Game", title: "Animal word search", fa: "کلمه‌ها را پیدا کن",
+    blurb: "Slide your finger across the letters, or tap the first and last letter, to find words like فیل and زرافه.",
+    art: "🔍", bg: "#E0F2F1", etsy: "", soon: true
+  },
+  {
+    id: "animals-sound", kind: "Game", title: "Find the r sound", fa: "صدای «ر» را پیدا کن!",
+    blurb: "Which pictures have the sound ر? Listen and find them.",
+    art: "ر", bg: "#FCE4EC", etsy: "", soon: true
+  },
+  {
+    id: "animals-story", kind: "Story", title: "Fifi at the Zoo (read-aloud story)", fa: "فی‌فی در باغ‌وحش",
+    blurb: "A read-aloud book in Maryam's voice. Each word lights up as she reads. Tap to hear each page.",
+    art: "📖", bg: "#E8F5E9", etsy: "", soon: true
+  },
+  {
+    id: "alphabet-memory", kind: "Game", title: "Alphabet memory pairs", fa: "جفت‌ها را پیدا کن",
+    blurb: "Turn over two cards and match each alphabet picture, like آب and مار, with its Farsi word. Hear each word in Maryam's voice.",
+    art: "🃏", bg: "#E3F2FD", etsy: "", soon: true
+  },
+  {
+    id: "alphabet-shadow", kind: "Game", title: "Alphabet shadows", fa: "سایه‌ها را پیدا کن",
+    blurb: "Put each alphabet picture on its shadow and hear its Farsi name.",
+    art: "👤", bg: "#FFF1D0", etsy: "", soon: true
+  },
+  {
+    id: "alphabet-color", kind: "Activity", title: "Alphabet coloring", fa: "رنگ‌آمیزی الفبا",
+    blurb: "Pick a color and tap inside a shape to fill it, or paint by number.",
+    art: "🎨", bg: "#F3E5F5", etsy: "", soon: true
+  },
+  {
+    id: "alphabet-search", kind: "Game", title: "Alphabet word search", fa: "کلمه‌ها را پیدا کن",
+    blurb: "Slide your finger across the letters, or tap the first and last letter, to find words like آب and مار.",
+    art: "🔍", bg: "#E0F2F1", etsy: "", soon: true
+  },
+  {
+    id: "alphabet-sound", kind: "Game", title: "Find the r sound", fa: "صدای «ر» را پیدا کن!",
+    blurb: "Which pictures have the sound ر? Listen and find them.",
+    art: "ر", bg: "#FCE4EC", etsy: "", soon: true
+  },
+  {
+    id: "alphabet-story", kind: "Story", title: "My Alphabet Book (read-aloud book)", fa: "کتاب الفبای من",
+    blurb: "A read-aloud book in Maryam's voice. Each word lights up as she reads. Tap to hear each page.",
+    art: "📖", bg: "#E8F5E9", etsy: "", soon: true
+  },
+  {
+    id: "shapes-memory", kind: "Game", title: "Shape memory pairs", fa: "جفت‌ها را پیدا کن",
+    blurb: "Turn over two cards and match each shape picture, like دایره and مربع, with its Farsi word. Hear each word in Maryam's voice.",
+    art: "🃏", bg: "#FCE4EC", etsy: "", soon: true
+  },
+  {
+    id: "shapes-shadow", kind: "Game", title: "Shape shadows", fa: "سایه‌ها را پیدا کن",
+    blurb: "Put each shape picture on its shadow and hear its Farsi name.",
+    art: "👤", bg: "#E3F2FD", etsy: "", soon: true
+  },
+  {
+    id: "shapes-word", kind: "Activity", title: "Build shape words", fa: "کلمه بساز",
+    blurb: "Put the letters in their places, right to left, and build shape words like دایره and مربع.",
+    art: "ق ل ب", bg: "#FFF1D0", etsy: "", soon: true
+  },
+  {
+    id: "shapes-count", kind: "Game", title: "Count the shapes", fa: "بشمار!",
+    blurb: "Count the pictures, then tap the Farsi number from ۱ to ۱۰.",
+    art: "۵", bg: "#FFF3E0", etsy: "", soon: true
+  },
+  {
+    id: "shapes-color", kind: "Activity", title: "Shape coloring", fa: "رنگ‌آمیزی",
+    blurb: "Pick a color and tap inside a shape to fill it, or paint by number.",
+    art: "🎨", bg: "#F3E5F5", etsy: "", soon: true
+  },
+  {
+    id: "shapes-search", kind: "Game", title: "Shape word search", fa: "کلمه‌ها را پیدا کن",
+    blurb: "Slide your finger across the letters, or tap the first and last letter, to find words like دایره and مربع.",
+    art: "🔍", bg: "#E0F2F1", etsy: "", soon: true
+  },
+  {
+    id: "shapes-sound", kind: "Game", title: "Find the l sound", fa: "صدای «ل» را پیدا کن!",
+    blurb: "Which pictures have the sound ل? Listen and find them.",
+    art: "ل", bg: "#FCE4EC", etsy: "", soon: true
+  },
+  {
+    id: "shapes-story", kind: "Story", title: "Shapes with Fifi (read-aloud story)", fa: "شکل‌ها با فی‌فی",
+    blurb: "A read-aloud book in Maryam's voice. Each word lights up as she reads. Tap to hear each page.",
+    art: "📖", bg: "#E8F5E9", etsy: "", soon: true
+  },
+  {
+    id: "fruits-memory", kind: "Game", title: "Fruit and veg memory pairs", fa: "جفت‌ها را پیدا کن",
+    blurb: "Turn over two cards and match each fruit and vegetable picture, like سیب and پرتقال, with its Farsi word. Hear each word in Maryam's voice.",
+    art: "🃏", bg: "#FCE4EC", etsy: "", soon: true
+  },
+  {
+    id: "fruits-sort", kind: "Game", title: "Fruit or vegetable?", fa: "میوه یا سبزی؟",
+    blurb: "Put each picture into its basket and say its Farsi name.",
+    art: "🧺", bg: "#E3F2FD", etsy: "", soon: true
+  },
+  {
+    id: "fruits-shadow", kind: "Game", title: "Fruit and veg shadows", fa: "سایه‌ها را پیدا کن",
+    blurb: "Put each fruit and vegetable picture on its shadow and hear its Farsi name.",
+    art: "👤", bg: "#FFF1D0", etsy: "", soon: true
+  },
+  {
+    id: "fruits-word", kind: "Activity", title: "Build fruit and veg words", fa: "کلمه بساز",
+    blurb: "Put the letters in their places, right to left, and build fruit and vegetable words like سیب and پرتقال.",
+    art: "س ی ب", bg: "#FFF3E0", etsy: "", soon: true
+  },
+  {
+    id: "fruits-count", kind: "Game", title: "Count the fruit", fa: "بشمار!",
+    blurb: "Count the pictures, then tap the Farsi number from ۱ to ۱۰.",
+    art: "۵", bg: "#F3E5F5", etsy: "", soon: true
+  },
+  {
+    id: "fruits-color", kind: "Activity", title: "Fruit and veg coloring", fa: "رنگ‌آمیزی",
+    blurb: "Pick a color and tap inside a shape to fill it, or paint by number.",
+    art: "🎨", bg: "#E0F2F1", etsy: "", soon: true
+  },
+  {
+    id: "fruits-search", kind: "Game", title: "Fruit and veg word search", fa: "کلمه‌ها را پیدا کن",
+    blurb: "Slide your finger across the letters, or tap the first and last letter, to find words like سیب and پرتقال.",
+    art: "🔍", bg: "#FCE4EC", etsy: "", soon: true
+  },
+  {
+    id: "fruits-story", kind: "Story", title: "Fruits and Vegetables with Fifi (read-aloud story)", fa: "میوه‌ها و سبزی‌ها با فی‌فی",
+    blurb: "A read-aloud book in Maryam's voice. Each word lights up as she reads. Tap to hear each page.",
+    art: "📖", bg: "#E8F5E9", etsy: "", soon: true
+  },
+  {
+    id: "firstwords-memory", kind: "Game", title: "First words memory pairs", fa: "جفت‌ها را پیدا کن",
+    blurb: "Turn over two cards and match each first picture, like هلو and بستنی, with its Farsi word. Hear each word in Maryam's voice.",
+    art: "🃏", bg: "#FCE4EC", etsy: "", soon: true
+  },
+  {
+    id: "firstwords-shadow", kind: "Game", title: "First words shadows", fa: "سایه‌ها را پیدا کن",
+    blurb: "Put each first picture on its shadow and hear its Farsi name.",
+    art: "👤", bg: "#E3F2FD", etsy: "", soon: true
+  },
+  {
+    id: "firstwords-word", kind: "Activity", title: "Build first words", fa: "کلمه بساز",
+    blurb: "Put the letters in their places, right to left, and build first words like هلو and بستنی.",
+    art: "ه ل و", bg: "#FFF1D0", etsy: "", soon: true
+  },
+  {
+    id: "firstwords-count", kind: "Game", title: "Count the things", fa: "بشمار!",
+    blurb: "Count the pictures, then tap the Farsi number from ۱ to ۱۰.",
+    art: "۵", bg: "#FFF3E0", etsy: "", soon: true
+  },
+  {
+    id: "firstwords-color", kind: "Activity", title: "First words coloring", fa: "رنگ‌آمیزی",
+    blurb: "Pick a color and tap inside a shape to fill it, or paint by number.",
+    art: "🎨", bg: "#F3E5F5", etsy: "", soon: true
+  },
+  {
+    id: "firstwords-search", kind: "Game", title: "First words search", fa: "کلمه‌ها را پیدا کن",
+    blurb: "Slide your finger across the letters, or tap the first and last letter, to find words like هلو and بستنی.",
+    art: "🔍", bg: "#E0F2F1", etsy: "", soon: true
+  },
+  {
+    id: "firstwords-sound", kind: "Game", title: "Find the k sound", fa: "صدای «ک» را پیدا کن!",
+    blurb: "Which pictures have the sound ک? Listen and find them.",
+    art: "ک", bg: "#FCE4EC", etsy: "", soon: true
+  },
+  {
+    id: "firstwords-story", kind: "Story", title: "Words with Fifi (read-aloud story)", fa: "کلمه‌ها با فی‌فی",
+    blurb: "A read-aloud book in Maryam's voice. Each word lights up as she reads. Tap to hear each page.",
+    art: "📖", bg: "#E8F5E9", etsy: "", soon: true
   }
 ];
 
@@ -122,6 +332,12 @@ const PLAY_ITEMS = [
 // Link format is the same as for one game: play.html#<bundle id>=<CODE>
 const PLAY_BUNDLES = [
   { id: "numbers-pack", title: "Numbers pack games" },
+  { id: "colors-pack", title: "Colors pack games" },
+  { id: "animals-pack", title: "Animals pack games" },
+  { id: "alphabet-pack", title: "Alphabet pack games" },
+  { id: "shapes-pack", title: "Shapes pack games" },
+  { id: "fruits-pack", title: "Fruits and Vegetables pack games" },
+  { id: "firstwords-pack", title: "First Words pack games" },
   { id: "yalda-pack", title: "Yalda pack games" },   // Lulu books gift QR: never change
   { id: "yalda-games", title: "Yalda games" }          // Etsy buyers (Complete Bundle)
 ];
@@ -134,9 +350,12 @@ const PLAY_PACKS = [
     items: ["yalda-story", "yalda-memory", "yalda-shadow", "yalda-word", "yalda-count", "yalda-color", "yalda-search", "yalda-sh"] },
   { id: "numbers", title: "Numbers", fa: "عددها", emoji: "🔢",
     items: ["numbers-story", "number-cards", "numbers-game", "count-feed", "trace-numbers", "find-numbers", "color-numbers", "count-to-100"] },
-  { id: "colors", title: "Colors", fa: "رنگ‌ها", emoji: "🎨", items: ["colors-game", "sort-baskets"] },
-  { id: "alphabet", title: "Alphabet", fa: "الفبا", emoji: "🔤", items: ["trace-letters", "build-word"] },
-  { id: "animals", title: "Animals", fa: "حیوان‌ها", emoji: "🦒", items: ["shadow-match", "memory-pairs"] }
+  { id: "colors", title: "Colors", fa: "رنگ‌ها", emoji: "🎨", items: ["colors-story", "colors-memory", "sort-baskets", "colors-word", "colors-color", "colors-search", "colors-count", "colors-game"] },
+  { id: "alphabet", title: "Alphabet", fa: "الفبا", emoji: "🔤", items: ["alphabet-story", "trace-letters", "alphabet-memory", "alphabet-shadow", "build-word", "alphabet-color", "alphabet-search", "alphabet-sound"] },
+  { id: "animals", title: "Animals", fa: "حیوان‌ها", emoji: "🦒", items: ["animals-story", "memory-pairs", "shadow-match", "animals-word", "animals-count", "animals-color", "animals-search", "animals-sound"] },
+  { id: "shapes", title: "Shapes", fa: "شکل‌ها", emoji: "🔺", items: ["shapes-story", "shapes-memory", "shapes-shadow", "shapes-word", "shapes-count", "shapes-color", "shapes-search", "shapes-sound"] },
+  { id: "fruits", title: "Fruits & Vegetables", fa: "میوه‌ها و سبزی‌ها", emoji: "🍎", items: ["fruits-story", "fruits-memory", "fruits-sort", "fruits-shadow", "fruits-word", "fruits-count", "fruits-color", "fruits-search"] },
+  { id: "firstwords", title: "First Words", fa: "اولین کلمه‌ها", emoji: "🧸", items: ["firstwords-story", "firstwords-memory", "firstwords-shadow", "firstwords-word", "firstwords-count", "firstwords-color", "firstwords-search", "firstwords-sound"] }
 ];
 
 (function () {
