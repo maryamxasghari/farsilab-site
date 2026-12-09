@@ -1,6 +1,7 @@
 // FarsiLab "Watch & Listen" pages: free songs and videos for each pack, at farsilabshop.com/listen/<pack>/
 // The QR code in each pack's PDF opens that page, so links can change here without reprinting any PDF.
 // To add a video: paste its YouTube id (the part after youtu.be/). Empty = "Coming soon".
+// read / readWords: folder of the read-along story book / word book at farsilabshop.com/read/<folder>/ (Maryam reads, words light up).
 // song (and song2): the pack's song videos. words: repeat-after-me words video. story: read-aloud story video.
 const LISTEN_MUSIC = {
   spotify: "https://open.spotify.com/artist/0EZk156UrCbAj2r585QUzs",
@@ -10,14 +11,14 @@ const LISTEN_MUSIC = {
   subscribe: "https://www.youtube.com/@farsilabshop?sub_confirmation=1"
 };
 const LISTEN_PACKS = {
-  yalda:      { title: "Yalda", fa: "یلدا", emoji: "🌙", song: "I-w2mIvtE38", songTitle: "Yalda Mobarak", song2: "tgDJyIFE8gY", song2Title: "Yalda Party", words: "LVVIkc2-xMU", story: "B6ggYTb94uE", etsy: "https://www.etsy.com/listing/4628096364", play: true },
+  yalda:      { read: "yalda", title: "Yalda", fa: "یلدا", emoji: "🌙", song: "I-w2mIvtE38", songTitle: "Yalda Mobarak", song2: "tgDJyIFE8gY", song2Title: "Yalda Party", words: "LVVIkc2-xMU", story: "B6ggYTb94uE", etsy: "https://www.etsy.com/listing/4628096364", play: true },
   numbers:    { title: "Numbers", fa: "عددها", emoji: "🔢", song: "dV1qe6AHpTk", songTitle: "Fifi Counts to Ten", words: "hybtYQBwEko", story: "gTiJ2mR6z94", etsy: "", play: true },
   colors:     { title: "Colors", fa: "رنگ‌ها", emoji: "🎨", song: "4ukRZ1Gfvm0", words: "", story: "", etsy: "", play: true },
-  fruits:     { title: "Fruits & Vegetables", fa: "میوه‌ها و سبزیجات", emoji: "🍎", song: "ESKrb3_M_nM", words: "", story: "", etsy: "" },
+  fruits:     { read: "fruits", title: "Fruits & Vegetables", fa: "میوه‌ها و سبزیجات", emoji: "🍎", song: "ESKrb3_M_nM", words: "", story: "", etsy: "" },
   alphabet:   { title: "Alphabet", fa: "الفبا", emoji: "🔤", song: "AMICQs6eOkU", words: "", story: "", etsy: "", play: true },
-  shapes:     { title: "Shapes", fa: "شکل‌ها", emoji: "🔺", song: "", words: "", story: "", etsy: "" },
-  animals:    { title: "Animals", fa: "حیوان‌ها", emoji: "🦒", song: "", words: "", story: "", etsy: "", play: true },
-  firstwords: { title: "First Words", fa: "اولین کلمه‌ها", emoji: "🧸", song: "", words: "", story: "", etsy: "" }
+  shapes:     { read: "shapes", readWords: "shapes-words", title: "Shapes", fa: "شکل‌ها", emoji: "🔺", song: "", words: "", story: "", etsy: "" },
+  animals:    { read: "animals", readWords: "animals-words", title: "Animals", fa: "حیوان‌ها", emoji: "🦒", song: "", words: "", story: "", etsy: "", play: true },
+  firstwords: { read: "firstwords", readWords: "firstwords-words", title: "First Words", fa: "اولین کلمه‌ها", emoji: "🧸", song: "", words: "", story: "", etsy: "" }
 };
 (function () {
   const root = document.getElementById("listen");
@@ -49,6 +50,11 @@ const LISTEN_PACKS = {
       '<a class="lbtn" href="' + LISTEN_MUSIC.spotify + '" target="_blank" rel="noopener">Spotify</a>' +
       '<a class="lbtn" href="' + LISTEN_MUSIC.apple + '" target="_blank" rel="noopener">Apple Music</a>' +
       '<a class="lbtn" href="' + LISTEN_MUSIC.ytmusic + '" target="_blank" rel="noopener">YouTube Music</a></div></section>' +
+    (p.read || p.readWords ? '<section class="lcard"><h2>Read along with Fifi<span class="fa">با فی‌فی بخوانیم</span></h2>' +
+      '<p class="soon" style="color:#555">Maryam reads in her own voice and every word lights up. Tap any word to hear it again.</p><div class="lrow">' +
+      (p.read ? '<a class="lbtn" href="../../read/' + p.read + '/">📖 Story book</a>' : "") +
+      (p.readWords ? '<a class="lbtn" href="../../read/' + p.readWords + '/">🔤 Word book</a>' : "") +
+      '<a class="lbtn ghost" href="../../read/">📚 All books</a></div></section>' : "") +
     vid(p.words, "Words video: say it after Fifi", "کلمه‌ها") +
     vid(p.story, "Story video", "قصه") +
     '<section class="lcard more"><h2>More with Fifi</h2><div class="lrow">' +
