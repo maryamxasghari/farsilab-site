@@ -71,7 +71,7 @@
     pic.className = "rd-pic k-" + pg.kind;
     if (pg.kind === "end") {
       pic.innerHTML = pg.pic ? '<img src="' + esc(pg.pic) + '" alt="" width="' + pg.w + '" height="' + pg.h + '">' : "";
-      tx.innerHTML = '<div class="rd-end"><p class="fa big">' + esc(pg.lines[0].fa) + "</p><p>" + esc(pg.lines[0].en) + '</p><div class="rd-links">' +
+      tx.innerHTML = '<div class="rd-end"><p class="fa big">' + esc(pg.lines[0].fa) + "</p><p dir=\"ltr\">" + esc(pg.lines[0].en) + '</p><div class="rd-links">' +
         '<button class="lbtn rd-again">📖 Read again</button>' +
         book.links.map(l => '<a class="lbtn ghost" href="' + esc(l.href) + '">' + esc(l.label) + "</a>").join("") + "</div></div>";
       tx.querySelector(".rd-again").onclick = () => go(0, false);

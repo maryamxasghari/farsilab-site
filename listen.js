@@ -12,8 +12,8 @@ const LISTEN_MUSIC = {
 };
 const LISTEN_PACKS = {
   yalda:      { read: "yalda", title: "Yalda", fa: "یلدا", emoji: "🌙", song: "I-w2mIvtE38", songTitle: "Yalda Mobarak", song2: "tgDJyIFE8gY", song2Title: "Yalda Party", words: "LVVIkc2-xMU", story: "B6ggYTb94uE", etsy: "https://www.etsy.com/listing/4628096364", play: true },
-  numbers:    { title: "Numbers", fa: "عددها", emoji: "🔢", song: "dV1qe6AHpTk", songTitle: "Fifi Counts to Ten", words: "hybtYQBwEko", story: "gTiJ2mR6z94", etsy: "", play: true },
-  colors:     { title: "Colors", fa: "رنگ‌ها", emoji: "🎨", song: "4ukRZ1Gfvm0", words: "", story: "", etsy: "", play: true },
+  numbers:    { read: "numbers", title: "Numbers", fa: "عددها", emoji: "🔢", song: "dV1qe6AHpTk", songTitle: "Fifi Counts to Ten", words: "hybtYQBwEko", story: "gTiJ2mR6z94", etsy: "", play: true },
+  colors:     { read: "colors", title: "Colors", fa: "رنگ‌ها", emoji: "🎨", song: "4ukRZ1Gfvm0", words: "", story: "", etsy: "", play: true },
   fruits:     { read: "fruits", title: "Fruits & Vegetables", fa: "میوه‌ها و سبزیجات", emoji: "🍎", song: "ESKrb3_M_nM", words: "", story: "", etsy: "" },
   alphabet:   { title: "Alphabet", fa: "الفبا", emoji: "🔤", song: "AMICQs6eOkU", words: "", story: "", etsy: "", play: true },
   shapes:     { read: "shapes", readWords: "shapes-words", title: "Shapes", fa: "شکل‌ها", emoji: "🔺", song: "", words: "", story: "", etsy: "" },
