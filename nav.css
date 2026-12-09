@@ -57,3 +57,36 @@ html { scroll-padding-top: 84px; }
 .player { z-index: 80 !important; }
 .scanner { z-index: 90 !important; }
 .has-nav .lhero .logo { display: none; }
+
+/* Follow buttons (Maryam Dec 9: Instagram/YouTube links were tiny and at the bottom).
+   Header: round YouTube + Instagram buttons on every page. Home + Watch with Fifi: a big Follow Fifi block near the top. */
+.dn-follow { display: flex; gap: 8px; align-items: center; }
+.dn-follow a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 0 6px; border-radius: 999px; color: #fff; font-weight: 800; font-size: 15px; text-decoration: none; white-space: nowrap; box-shadow: var(--shadow); }
+.dn-follow a svg { width: 32px; height: 32px; flex: none; }
+.fb-yt { background: #E53935; } .fb-yt:hover { background: #c62828; }
+.fb-ig { background: linear-gradient(45deg, #F58529 0%, #DD2A7B 55%, #8134AF 100%); } .fb-ig:hover { filter: brightness(.92); }
+.follow { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 900px; margin: 26px auto 0; }
+.follow h2 { grid-column: 1 / -1; margin: 0 0 2px; font-size: clamp(24px, 3.4vw, 32px); text-align: center; }
+.follow > a { display: flex; align-items: center; gap: 16px; text-align: left; padding: 16px 20px; border-radius: 26px; color: #fff; text-decoration: none; box-shadow: 0 8px 22px rgba(0,0,0,.16); transition: transform .15s; }
+.follow > a:hover { transform: translateY(-2px); }
+.follow > a:focus-visible { outline: 4px solid var(--sun); outline-offset: 3px; }
+.follow .ic { flex: none; display: grid; place-items: center; width: 68px; height: 68px; border-radius: 20px; background: #fff; }
+.follow .ic svg { width: 46px; height: 46px; }
+.follow b { display: block; font-size: 22px; line-height: 1.15; }
+.follow .fa { display: block; font-style: normal; font-weight: 700; font-size: 18px; margin-top: 3px; }
+.follow small { display: block; font-size: 15px; font-weight: 600; opacity: .95; margin-top: 3px; }
+@media (max-width: 900px) {
+  .dn-in { gap: 8px; }
+  .dn-follow { margin-left: auto; }
+  .dn-follow a { padding: 0 6px; gap: 0; }
+  .dn-follow a span { display: none; }
+  .dn-follow a svg { width: 34px; height: 34px; }
+}
+@media (max-width: 640px) {
+  .follow { grid-template-columns: 1fr; gap: 12px; margin-top: 20px; }
+  .follow > a { padding: 14px 16px; border-radius: 22px; }
+  .follow .ic { width: 60px; height: 60px; border-radius: 18px; }
+  .follow .ic svg { width: 40px; height: 40px; }
+  .follow b { font-size: 20px; }
+}
+@media (max-width: 380px) { .dn-cta { padding: 8px 12px; font-size: 14px; } .dn-logo img { height: 42px; } }
