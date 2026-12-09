@@ -16,6 +16,7 @@
 .rd-line.now { background: #FFF4D6; }
 .rd-fa { margin: 0; font-size: clamp(25px, 4.4vw, 36px); line-height: 1.8; color: var(--ink); font-weight: 700; }
 .rd-fa .w { border-radius: 10px; padding: 0 3px; cursor: pointer; transition: background .08s, color .08s; }
+.rd-fa .w.red { color: #D7263D; }
 .rd-fa .w.said { color: var(--teal); }
 .rd-fa .w.hi { background: var(--pink); color: #fff; }
 .rd-fi { margin: 2px 0 0; direction: ltr; color: var(--teal); font-weight: 700; font-size: clamp(15px, 2.4vw, 19px); line-height: 1.35; }
@@ -49,10 +50,15 @@
 
 @media (min-width: 900px) and (orientation: landscape) { .rd-pic img { max-height: 70vh; } }
 .rd-pic { position: relative; }
-.rd-pic .pic2 { position: absolute; top: 4px; left: 4px; width: 22%; max-width: 130px; height: auto; border-radius: 0; filter: drop-shadow(0 4px 8px rgba(0,0,0,.12)); }
-.rd-pic.k-word img:not(.pic2) { max-height: 40vh; width: auto; max-width: 100%; border-radius: 0; filter: drop-shadow(0 8px 14px rgba(0,0,0,.10)); }
-.rd-text.k-word .rd-line:first-child .rd-fa { font-size: clamp(44px, 9vw, 72px); color: var(--teal); font-weight: 900; line-height: 1.4; }
+.rd-shape { display: block; margin: 0 auto 2px; width: 64px; height: 64px; object-fit: contain; filter: drop-shadow(0 4px 8px rgba(0,0,0,.12)); }
+.rd-pic.k-word img:not(.pic2) { max-height: 27vh; max-height: 27dvh; width: auto; max-width: 100%; border-radius: 0; filter: drop-shadow(0 8px 14px rgba(0,0,0,.10)); }
+.rd-text.k-word .rd-line:first-child .rd-fa { font-size: clamp(40px, 9vw, 72px); color: var(--teal); font-weight: 900; line-height: 1.4; margin: 0 0 6px; }
+.rd-text.k-word .rd-line + .rd-line .rd-fa { font-size: clamp(22px, 5.6vw, 34px); line-height: 1.5; }
+.rd-text.k-word .rd-fi, .rd-text.k-word .rd-en { margin: 0; }
 .rd-text.k-word .rd-line:first-child .rd-fi { font-size: clamp(18px, 3vw, 24px); }
 .rd-head { font-size: clamp(36px, 7vw, 56px); color: var(--pink); font-weight: 900; margin: 0; line-height: 1.4; }
 .rd-headen { margin: 0 0 6px; color: var(--gray); font-weight: 700; direction: ltr; }
 .rd-text.k-q .rd-fa { color: var(--pink); }
+
+/* phones: smaller story picture so more text sits above the controls (pack check Dec 9) */
+@media (max-width: 600px) and (orientation: portrait) { .rd-pic img { max-height: 34vh; max-height: 34dvh; } .rd-fa { line-height: 1.65; } .rd-line { padding: 4px 8px; } }

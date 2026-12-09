@@ -9,7 +9,7 @@
                   set: (k, v) => { try { localStorage.setItem("fl_read_" + k, v ? "1" : "0"); } catch (e) {} } };
   let book, idx = 0, playing = false, raf = 0, auto = store.get("auto", true);
   let showFi = store.get("fi", true), showEn = store.get("en", true);
-  const audio = new Audio(); audio.preload = "auto"; audio.setAttribute("playsinline", "");
+  const audio = new Audio(); audio.preload = "auto"; audio.setAttribute("playsinline", ""); window.__rdAudio = audio;   // __rdAudio: used by the page test
 
   fetch("book.json?v=" + (document.body.dataset.v || "1")).then(r => r.json()).then(b => { book = b; build(); })
     .catch(() => { root.innerHTML = '<p class="rd-err">This book did not load. Please check your internet and try again.</p>'; });
@@ -31,7 +31,7 @@
         '<label><input type="checkbox" class="o-fi"' + (showFi ? " checked" : "") + "> Finglish</label>" +
         '<label><input type="checkbox" class="o-en"' + (showEn ? " checked" : "") + "> English</label>" +
       "</div>" +
-      '<p class="rd-note">Read by Maryam, FarsiLab’s founder. Stories use everyday spoken Farsi, the way families talk at home.</p>';
+      '<p class="rd-note">Read by Maryam, FarsiLab’s founder. ' + (/-words$/.test(book.id || "") ? "Word books use written Farsi; the hello and question lines are spoken, the way families talk at home." : "Stories use everyday spoken Farsi, the way families talk at home.") + '</p>';
     root.querySelector(".rd-next").onclick = () => go(idx + 1, playing);
     root.querySelector(".rd-prev").onclick = () => go(idx - 1, playing);
     root.querySelector(".rd-play").onclick = toggle;
@@ -58,7 +58,8 @@
     idx = i; audio.pause(); stopTick();
     const pg = book.pages[i];
     if (pg.audio) { audio.src = pg.audio; audio.load(); }
-    render();
+    lastNow = null; render();
+    { const st = root.querySelector(".rd-stage"); if (st && st.getBoundingClientRect().top < 0) st.scrollIntoView({ block: "start", behavior: "smooth" }); }
     history.replaceState(null, "", "#p" + (i + 1));
     const nx = book.pages[i + 1]; if (nx && nx.pic) { const im = new Image(); im.src = nx.pic; }
     if (play && pg.audio) { audio.currentTime = 0; audio.play().then(() => { setPlaying(true); tick(); }).catch(() => setPlaying(false)); }
@@ -75,12 +76,11 @@
         book.links.map(l => '<a class="lbtn ghost" href="' + esc(l.href) + '">' + esc(l.label) + "</a>").join("") + "</div></div>";
       tx.querySelector(".rd-again").onclick = () => go(0, false);
     } else {
-      pic.innerHTML = (pg.pic ? '<img src="' + esc(pg.pic) + '" alt="' + esc(pg.alt || "") + '" width="' + pg.w + '" height="' + pg.h + '">' : "") +
-        (pg.pic2 ? '<img class="pic2" src="' + esc(pg.pic2) + '" alt="">' : "");
+      pic.innerHTML = (pg.pic ? '<img src="' + esc(pg.pic) + '" alt="' + esc(pg.alt || "") + '" width="' + pg.w + '" height="' + pg.h + '">' : "");
       tx.className = "rd-text k-" + pg.kind;
-      tx.innerHTML = (pg.heading ? '<p class="fa rd-head">' + esc(pg.heading.fa) + '</p><p class="rd-headen">' + esc(pg.heading.en) + "</p>" : "") + pg.lines.map((l, li) =>
+      tx.innerHTML = (pg.pic2 ? '<img class="rd-shape" src="' + esc(pg.pic2) + '" alt="">' : "") + (pg.heading ? '<p class="fa rd-head">' + esc(pg.heading.fa) + '</p><p class="rd-headen">' + esc(pg.heading.en) + "</p>" : "") + pg.lines.map((l, li) =>
         '<div class="rd-line" data-l="' + li + '"><p class="fa rd-fa">' +
-          l.fa.split(/\s+/).map((w, wi) => '<span class="w" data-l="' + li + '" data-w="' + wi + '">' + esc(w) + "</span>").join(" ") + "</p>" +
+          l.fa.split(/\s+/).map((w, wi) => '<span class="w' + (l.red && l.red.indexOf(wi) >= 0 ? " red" : "") + '" data-l="' + li + '" data-w="' + wi + '">' + esc(w) + "</span>").join(" ") + "</p>" +
           (showFi && l.fi ? '<p class="rd-fi">' + esc(l.fi) + "</p>" : "") + (showEn && l.en ? '<p class="rd-en">' + esc(l.en) + "</p>" : "") +
         "</div>").join("") +
         (pg.choices ? '<div class="rd-choices fa">' + pg.choices.map(c => "<span>" + esc(c) + "</span>").join("") + "</div>" : "");
@@ -100,9 +100,15 @@
     root.querySelectorAll(".rd-line").forEach(div => {
       const l = pg.lines[+div.dataset.l]; const on = t >= l.t0 - 0.05 && t < l.t1 + 0.3;
       div.classList.toggle("now", on && playing);
+      if (on && playing && lastNow !== div) { lastNow = div; showLine(div); }
       div.querySelectorAll(".w").forEach(s => { const w = l.words[+s.dataset.w]; if (!w) return;
         s.classList.toggle("said", playing && t >= w[1]); s.classList.toggle("hi", playing && t >= w[0] - 0.04 && t < w[1]); });
     });
+  }
+  let lastNow = null;
+  function showLine(div) {   // keep the line being read above the sticky controls (pack check Dec 9, rule G16)
+    const bar = root.querySelector(".rd-bar"), r = div.getBoundingClientRect(), bh = bar ? bar.getBoundingClientRect().height : 0;
+    if (r.bottom > innerHeight - bh - 8 || r.top < 0) window.scrollBy({ top: r.top < 0 ? r.top - 12 : r.bottom - (innerHeight - bh - 12), behavior: "smooth" });
   }
   function tick() { stopTick(); const f = () => { paint(audio.currentTime); raf = requestAnimationFrame(f); }; raf = requestAnimationFrame(f); }
   function stopTick() { if (raf) cancelAnimationFrame(raf); raf = 0; }
